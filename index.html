@@ -474,8 +474,9 @@ function render() {
   $("pulse").className = "pulse " + (runAge < 180 ? "ok" : "bad");
   $("statusTx").innerHTML = (d.mode === "live" ? "Live" : d.mode === "paper" ? "Papier" : "Aus") + (d.paused ? " · Pause" : "") + (runAge >= 180 ? " · hängt" : "");
   if (tab !== "home" && tab !== "trades") return;
-  const openItem = (p, i) => `<div class="li tap${i < 8 ? rv() : ""}" data-open="${p.id}">${av(p)}<div class="main"><div class="ttl">${esc(p.name)} ${tag(p.mode)}</div><div class="sub">${esc(p.strategy || "")} · seit ${tm(p.opened_at)} · ${dur(p.opened_at)}</div></div>
-      <div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b mut">Hoch ${pct(p.peak, 0)}</div></div></div>`;
+  const openItem = (p, i) => `<div class="li tap${i < 8 ? rv() : ""}" data-open="${p.id}">${av(p)}<div class="main"><div class="ttl">${esc(p.name)} ${tag(p.mode)}</div><div class="sub">${esc(p.strategy || "")} · ${dur(p.opened_at)} · Hoch ${pct(p.peak, 0)}</div></div>
+      <div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b ${cls(p.eur)}">${eur(p.eur)}</div></div></div>`;
+  const sumEur = (l) => l.some((p) => p.eur != null) ? ` · <span class="${cls(l.reduce((a, p) => a + (p.eur || 0), 0))}">${eur(l.reduce((a, p) => a + (p.eur || 0), 0))}</span>` : "";
   const openAll = [...d.open].sort((a, b) => (b.mode === "live") - (a.mode === "live"));
 
   if (tab === "home") {
@@ -542,8 +543,9 @@ function render() {
     const L = openAll.filter((p) => p.mode === "live"), P = openAll.filter((p) => p.mode !== "live");
     $("tab-trades").innerHTML = `
       <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
-      <div class="sect${rv()}" style="margin-top:14px"><span>Live</span><span class="mut" style="font-weight:500">${L.length} / ${d.live.max_open || "∞"}</span></div>${rows(L.map(openItem), "Keine offene Live-Position")}
-      <div class="sect${rv()}"><span>Papier</span><span class="mut" style="font-weight:500">${P.length}</span></div>${rows(P.map(openItem), "Keine offene Papier-Position")}`;
+      <div class="sect${rv()}" style="margin-top:14px"><span>Live</span><span class="mut" style="font-weight:500">${L.length} / ${d.live.max_open || "∞"}${sumEur(L)}</span></div>${rows(L.map(openItem), "Keine offene Live-Position")}
+      <div class="sect${rv()}"><span>Papier</span><span class="mut" style="font-weight:500">${P.length}${sumEur(P)}</span></div>${rows(P.map(openItem), "Keine offene Papier-Position")}
+      <div class="note">Prozent = Kursänderung seit dem Kauf. Euro = was nach allen Gebühren (Kauf, Verkauf, Slippage) übrig bliebe, wenn jetzt verkauft wird. Papier gerechnet mit ${d.paperEur} € Einsatz.</div>`;
   } else if (tab === "trades") {
     const list = d.closed.filter((p) => tradeFilter === "all" || (tradeFilter === "live" ? p.mode === "live" : p.mode !== "live"));
     const sum = list.reduce((a, p) => a + (p.eur || 0), 0), wins = list.filter((p) => p.pct > 0).length;
@@ -612,7 +614,7 @@ async function refreshDetail(animate) {
       <div class="card${animate ? " rv" : ""}">
         <div style="display:flex;justify-content:space-between;align-items:flex-end">
           <div><div class="label">${open ? "Aktuell" : "Ergebnis"}</div><div class="hero-num ${cls(res)}">${pct(res)}</div></div>
-          <div style="text-align:right">${cl ? `<div class="label">${s.mode === "live" ? "Echtes Geld" : "Papier"}</div><div class="num-lg ${cls(cl.eur)}" style="margin-top:4px">${eur(cl.eur)}</div>` : open ? `<span class="chip neu">Offen · ${dur(s.opened_at)}</span>` : ""}</div>
+          <div style="text-align:right">${cl ? `<div class="label">${s.mode === "live" ? "Echtes Geld" : "Papier"}</div><div class="num-lg ${cls(cl.eur)}" style="margin-top:4px">${eur(cl.eur)}</div>` : open && lv && lv.eur != null ? `<div class="label">Jetzt verkauft</div><div class="num-lg ${cls(lv.eur)}" style="margin-top:4px">${eur(lv.eur)}</div><div class="mut" style="font-size:11.5px;margin-top:2px">nach Gebühren</div>` : open ? `<span class="chip neu">Offen · ${dur(s.opened_at)}</span>` : ""}</div>
         </div>
         <div class="chart-wrap">${ch.html}</div>
         <div class="mut" style="font-size:11.5px;text-align:center;margin-top:6px">${ch.sec ? "Sekunden" : "Minuten"} seit Kauf · Antippen für Details</div>
