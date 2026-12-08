@@ -73,6 +73,7 @@
   @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .rv { opacity: 0; transform: translateY(10px); animation: rv .5s var(--ease) forwards; }
   @keyframes rv { to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: 40ms; } .d2 { animation-delay: 80ms; } .d3 { animation-delay: 120ms; } .d4 { animation-delay: 160ms; } .d5 { animation-delay: 200ms; } .d6 { animation-delay: 240ms; } .d7 { animation-delay: 280ms; } .d8 { animation-delay: 320ms; } .d9 { animation-delay: 360ms; } .d10 { animation-delay: 400ms; } .d11 { animation-delay: 440ms; } .d12 { animation-delay: 480ms; } .d13 { animation-delay: 520ms; } .d14 { animation-delay: 560ms; } .d15 { animation-delay: 600ms; } .d16 { animation-delay: 640ms; } .d17 { animation-delay: 680ms; } .d18 { animation-delay: 720ms; } .d19 { animation-delay: 760ms; } .d20 { animation-delay: 800ms; } .d21 { animation-delay: 840ms; } .d22 { animation-delay: 880ms; } .d23 { animation-delay: 920ms; } .d24 { animation-delay: 960ms; } .d25 { animation-delay: 1000ms; } .d26 { animation-delay: 1040ms; } .d27 { animation-delay: 1080ms; } .d28 { animation-delay: 1120ms; } .d29 { animation-delay: 1160ms; } .d30 { animation-delay: 1200ms; }
 
   /* Karten und Listen */
   .card { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin-bottom: 12px; }
@@ -125,8 +126,9 @@
   nav button.on svg { transform: translateY(-1px); color: var(--ac); }
 
   /* Detailansicht */
-  #detail { position: fixed; inset: 0; z-index: 30; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; transform: translateX(100%); transition: transform .32s var(--ease); padding-bottom: 30px; }
-  #detail.show { transform: none; }
+  #detail, #page { position: fixed; inset: 0; z-index: 30; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; transform: translateX(100%); transition: transform .32s var(--ease); padding-bottom: 30px; }
+  #detail.show, #page.show { transform: none; }
+  #page { z-index: 29; }
   .back { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--s1); border: 1px solid var(--line); }
   .chart-wrap { position: relative; margin: 14px -6px 0; touch-action: pan-y; }
   .tip { position: absolute; top: 0; pointer-events: none; background: var(--s3); border: 1px solid var(--line2); border-radius: 8px; padding: 5px 8px; font-size: 12px; white-space: nowrap; transform: translateX(-50%); opacity: 0; transition: opacity .15s; }
@@ -148,7 +150,7 @@
   .sheet.show { transform: none; }
   .sheet .grip { width: 38px; height: 4px; border-radius: 4px; background: var(--s3); margin: 0 auto 16px; }
   .toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px); z-index: 50; background: var(--s3); border: 1px solid var(--line2); padding: 11px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: all .25s var(--ease); width: max-content; max-width: calc(100vw - 40px); text-align: center; }
-  .ios-hint { position: fixed; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 60; background: var(--s2); border: 1px solid var(--line2);
+  .ios-hint { position: fixed; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 35; background: var(--s2); border: 1px solid var(--line2);
     border-radius: 16px; padding: 14px 44px 14px 16px; font-size: 14px; color: var(--t2); box-shadow: 0 12px 40px rgba(0,0,0,.45); animation: viewIn .4s var(--ease); }
   .ios-hint b { color: var(--tx); font-weight: 600; }
   .ios-hint .x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--t3); }
@@ -159,6 +161,46 @@
   @keyframes sp { to { transform: rotate(360deg); } }
   .skel { background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: var(--r); }
   @keyframes sk { to { background-position: -200% 0; } }
+  /* Feed, Statistik, Mehr */
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .kpi { background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; min-width: 0; }
+  .kpi .v { font-size: 19px; font-weight: 600; letter-spacing: -.3px; margin-top: 4px; font-feature-settings: "tnum" 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .s { font-size: 12px; color: var(--t3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fi { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; background: var(--s2); color: var(--t3); }
+  .fi svg { width: 18px; height: 18px; }
+  .fi.buy { background: rgba(76,125,255,.14); color: #8eaeff; } .fi.win { background: rgba(31,191,117,.12); color: var(--pos); } .fi.loss { background: rgba(240,68,58,.12); color: var(--neg); }
+  .fi.veto { background: rgba(242,169,59,.12); color: var(--warn); } .fi.wait { color: var(--t2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--t3); }
+  .dot.ok { background: var(--pos); box-shadow: 0 0 0 4px rgba(31,191,117,.15); } .dot.bad { background: var(--neg); box-shadow: 0 0 0 4px rgba(240,68,58,.15); }
+  .rbar { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-top: 8px; }
+  .rbar .n { flex: 1; min-width: 0; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rbar .b { width: 32%; height: 6px; border-radius: 6px; background: var(--s3); overflow: hidden; flex-shrink: 0; }
+  .rbar .b i { display: block; height: 100%; background: var(--ac); border-radius: 6px; }
+  .rbar .c { width: 36px; text-align: right; color: var(--t3); font-feature-settings: "tnum" 1; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 12px; padding: 2px 16px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .cb { flex-shrink: 0; padding: 7px 13px; border-radius: 99px; font-size: 13px; font-weight: 500; color: var(--t2); background: var(--s1); border: 1px solid var(--line2); white-space: nowrap; }
+  .cb.on { background: var(--tx); color: var(--bg); border-color: var(--tx); }
+  .note { font-size: 12.5px; color: var(--t3); line-height: 1.5; margin: 4px 4px 14px; }
+  .note b { color: var(--t2); font-weight: 600; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal > div { aspect-ratio: 1; border-radius: 7px; display: grid; place-items: center; font-size: 11px; color: var(--tx); font-feature-settings: "tnum" 1; }
+  .cal .hd { aspect-ratio: auto; color: var(--t3); font-size: 10.5px; padding-bottom: 2px; }
+  .cal .em { background: none; }
+  .addr { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--t2); word-break: break-all; -webkit-user-select: text; user-select: text; }
+  .sw { width: 50px; height: 30px; border-radius: 99px; background: var(--s3); position: relative; flex-shrink: 0; transition: background .2s; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease); box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .sw.on { background: var(--pos); } .sw.on::after { transform: translateX(20px); }
+  .inp { width: 100%; font: 500 16px Inter, system-ui, sans-serif; padding: 14px 16px; border-radius: 13px; border: 1px solid var(--line2); background: var(--bg); color: var(--tx); margin: 16px 0 12px; outline: none; }
+  .inp:focus { border-color: var(--ac); }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--t3); font-size: 12.5px; margin-top: 22px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
+  .bk { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .bk > div { padding: 12px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+  .bk > div:nth-child(3n) { border-right: 0; } .bk > div:nth-last-child(-n+3) { border-bottom: 0; }
+  .bk .v { font-weight: 600; font-size: 14.5px; margin-top: 3px; font-feature-settings: "tnum" 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.btn { color: var(--tx); } a.btn.primary { color: #fff; }
+  button:disabled { opacity: .55; }
 </style>
 </head>
 <body>
@@ -176,6 +218,8 @@
     <div class="logo" style="width:56px;height:56px;border-radius:17px;margin-bottom:22px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
     <div style="font-size:26px;font-weight:700;letter-spacing:-.6px">Anmelden</div>
     <div class="t2" style="margin-top:6px">Wir schicken dir einen Code über deinen Telegram-Bot.</div>
+    <button class="btn primary hidden" id="pkLogin" style="margin-top:26px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9v4h-1M9.5 15.5c1.4 1 3.6 1 5 0"/></svg><span id="pkLbl">Mit Face ID anmelden</span></button>
+    <div class="or hidden" id="pkOr">oder mit Telegram-Code</div>
     <button class="btn" id="reqCode" style="margin-top:26px">Code anfordern</button>
     <input class="code" id="codeIn" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
     <button class="btn primary" id="verify">Anmelden</button>
@@ -185,9 +229,10 @@
 
 <main id="app" class="hidden">
   <section id="tab-home"></section>
-  <section id="tab-open" class="hidden"></section>
+  <section id="tab-feed" class="hidden"></section>
   <section id="tab-trades" class="hidden"></section>
-  <section id="tab-strats" class="hidden"></section>
+  <section id="tab-stats" class="hidden"></section>
+  <section id="tab-more" class="hidden"></section>
 </main>
 
 <div id="detail">
@@ -196,11 +241,17 @@
   <main id="dBody"></main>
 </div>
 
+<div id="page">
+  <div class="top"><button class="back" id="pBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="brand"><h1 id="pTitle"></h1></div></div>
+  <main id="pBody"></main>
+</div>
+
 <nav id="nav" class="hidden">
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Übersicht</button>
-  <button data-tab="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg>Offen</button>
+  <button data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg>Feed</button>
   <button data-tab="trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Trades</button>
-  <button data-tab="strats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Strategien</button>
+  <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Statistik</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg>Mehr</button>
 </nav>
 
 <div class="sheet-bg hidden" id="sheetBg"></div>
@@ -209,8 +260,11 @@
 <script>
 const API = "https://kidgytswoyhpamadtmyc.supabase.co/functions/v1/axiom-app";
 const $ = (id) => document.getElementById(id);
-let token = localStorage.getItem("axiom_token") || "";
-let D = null, tab = "home", tradeFilter = "all", timer = null, firstPaint = {}, shown = {};
+const LOCK = () => localStorage.getItem("axiom_lock") === "1";
+// Mit App-Sperre liegt der Schlüssel nur im Sitzungsspeicher: App beendet = neu mit Face ID / Fingerabdruck anmelden
+let token = (LOCK() ? sessionStorage : localStorage).getItem("axiom_token") || "";
+function saveToken(t) { token = t || ""; localStorage.removeItem("axiom_token"); sessionStorage.removeItem("axiom_token"); if (token) (LOCK() ? sessionStorage : localStorage).setItem("axiom_token", token); }
+let D = null, tab = "home", tradeFilter = "all", timer = null, firstPaint = {}, shown = {}, skipPop = 0;
 
 // ---------- Formatierung ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -276,9 +330,9 @@ async function call(path, body) {
 }
 
 // ---------- Anmeldung ----------
-function showLogin() { $("login").classList.remove("hidden"); $("app").classList.add("hidden"); $("nav").classList.add("hidden"); $("status").classList.add("hidden"); }
+function showLogin() { pkPrefetch(); $("login").classList.remove("hidden"); $("app").classList.add("hidden"); $("nav").classList.add("hidden"); $("status").classList.add("hidden"); }
 function showApp() { $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("nav").classList.remove("hidden"); $("status").classList.remove("hidden"); }
-function logout() { token = ""; localStorage.removeItem("axiom_token"); clearInterval(timer); showLogin(); }
+function logout() { saveToken(""); clearInterval(timer); closeDetail(true); closePage(true); showLogin(); }
 $("reqCode").onclick = async () => {
   haptic(); $("loginMsg").textContent = "Sende Code …";
   try { await call("/login/start", {}); $("loginMsg").textContent = "Der Code ist in Telegram. Gib ihn hier ein."; $("codeIn").focus(); }
@@ -286,7 +340,7 @@ $("reqCode").onclick = async () => {
 };
 $("verify").onclick = async () => {
   haptic();
-  try { const j = await call("/login/verify", { code: $("codeIn").value.trim() }); token = j.token; localStorage.setItem("axiom_token", token); $("codeIn").value = ""; $("codeIn").blur(); start(); }
+  try { const j = await call("/login/verify", { code: $("codeIn").value.trim() }); saveToken(j.token); $("codeIn").value = ""; $("codeIn").blur(); start(); setTimeout(offerPk, 1500); }
   catch (e) { $("loginMsg").textContent = e.message; }
 };
 
@@ -297,12 +351,22 @@ document.addEventListener("focusin", (e) => { if (e.target.tagName === "INPUT") 
 document.addEventListener("focusout", () => document.body.classList.remove("kb"));
 
 // ---------- Tabs ----------
+const TABS = ["home", "feed", "trades", "stats", "more"];
+function goTab(t) {
+  tab = t;
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.tab === t));
+  TABS.forEach((k) => { const el = $("tab-" + k); el.classList.toggle("hidden", k !== tab); if (k === tab) { el.classList.remove("view"); void el.offsetWidth; el.classList.add("view"); } });
+  window.scrollTo(0, 0); showTab();
+}
+function showTab() {
+  if (tab === "feed") { if (feedData) renderFeed(); else $("tab-feed").innerHTML = SKEL; loadFeed(); }
+  else if (tab === "stats") loadStats();
+  else if (tab === "more") renderMore();
+  else render();
+}
 document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
   if (tab === b.dataset.tab) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-  haptic(); tab = b.dataset.tab;
-  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
-  ["home", "open", "trades", "strats"].forEach((t) => { const el = $("tab-" + t); el.classList.toggle("hidden", t !== tab); if (t === tab) { el.classList.remove("view"); void el.offsetWidth; el.classList.add("view"); } });
-  window.scrollTo(0, 0); render();
+  haptic(); goTab(b.dataset.tab);
 });
 
 // ---------- Charts ----------
@@ -312,15 +376,15 @@ function ticks(mn, mx, n) {
   const out = []; for (let v = Math.ceil(mn / st) * st; v <= mx + 1e-9; v += st) out.push(+v.toFixed(6)); return out;
 }
 function pathLen(d) { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); try { return Math.ceil(p.getTotalLength()) || 2000; } catch (e) { return 2000; } }
-function area(points, W, H, animate) {
-  if (points.length < 2) return `<div class="mut" style="font-size:13px;padding:22px 0 4px">Die Kurve erscheint nach den ersten Live-Trades.</div>`;
-  const ys = points.map((p) => p.y), mn = Math.min(0, ...ys), mx = Math.max(0, ...ys), rg = mx - mn || 1;
+function area(points, W, H, animate, zero = true) {
+  if (points.length < 2) return `<div class="mut" style="font-size:13px;padding:22px 0 4px">${zero ? "Die Kurve erscheint nach den ersten Live-Trades." : "Noch kein Verlauf."}</div>`;
+  const ys = points.map((p) => p.y), mn = zero ? Math.min(0, ...ys) : Math.min(...ys), mx = zero ? Math.max(0, ...ys) : Math.max(...ys), rg = mx - mn || 1;
   const X = (i) => (i / (points.length - 1)) * W, Y = (v) => 6 + (mx - v) / rg * (H - 12);
   const d = points.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
-  const c = ys[ys.length - 1] >= 0 ? "#1fbf75" : "#f0443a", id = "g" + Math.random().toString(36).slice(2, 7);
+  const c = !zero ? "#4c7dff" : ys[ys.length - 1] >= 0 ? "#1fbf75" : "#f0443a", id = "g" + Math.random().toString(36).slice(2, 7);
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px;display:block;margin-top:16px" preserveAspectRatio="none">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
-    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/>
+    ${zero ? `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/>` : ""}
     <path class="${animate ? "fadein" : ""}" d="${d}L${W},${H}L0,${H}Z" fill="url(#${id})"/>
     <path class="${animate ? "draw" : ""}" style="--len:${pathLen(d)}" d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
@@ -403,12 +467,16 @@ function rows(list, empty) {
 }
 function render() {
   const d = D; if (!d) return;
-  const anim = !firstPaint[tab]; firstPaint[tab] = true;
-  let n = 0; const rv = () => anim ? ` rv" style="animation-delay:${(n++) * 45}ms` : "";
+  const anim = (tab === "home" || tab === "trades") && !firstPaint[tab]; if (anim) firstPaint[tab] = true;
+  let n = 0; const rv = () => anim ? ` rv d${Math.min(n++, 30)}` : "";
   // Status oben
   const runAge = d.lastRun ? (Date.now() - toD(d.lastRun)) / 1000 : 1e9;
   $("pulse").className = "pulse " + (runAge < 180 ? "ok" : "bad");
   $("statusTx").innerHTML = (d.mode === "live" ? "Live" : d.mode === "paper" ? "Papier" : "Aus") + (d.paused ? " · Pause" : "") + (runAge >= 180 ? " · hängt" : "");
+  if (tab !== "home" && tab !== "trades") return;
+  const openItem = (p, i) => `<div class="li tap${i < 8 ? rv() : ""}" data-open="${p.id}">${av(p)}<div class="main"><div class="ttl">${esc(p.name)} ${tag(p.mode)}</div><div class="sub">${esc(p.strategy || "")} · seit ${tm(p.opened_at)} · ${dur(p.opened_at)}</div></div>
+      <div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b mut">Hoch ${pct(p.peak, 0)}</div></div></div>`;
+  const openAll = [...d.open].sort((a, b) => (b.mode === "live") - (a.mode === "live"));
 
   if (tab === "home") {
     const isLive = d.mode === "live", eS = d.eurSol || 0;
@@ -439,6 +507,10 @@ function render() {
         <div style="display:flex;justify-content:space-between;font-size:13.5px"><span class="t2">Not-Aus bei ${stop} €</span><span>${buffer != null ? `<b>${eurP(Math.max(0, buffer))}</b> <span class="mut">Puffer</span>` : "–"}</span></div>
         <div class="meter"><i style="width:${anim ? 0 : fill}%;background:${fill < 25 ? "var(--neg)" : fill < 50 ? "var(--warn)" : "var(--pos)"}" data-w="${fill}"></i></div></div>` : ""}
 
+      <div class="sect${rv()}"><span>Offene Positionen</span><span class="mut" style="font-weight:500">${openL} live · ${d.open.length - openL} Papier</span></div>
+      ${rows(openAll.slice(0, 5).map(openItem), "Gerade keine offene Position")}
+      ${openAll.length > 5 ? `<button class="btn" id="allOpen" style="margin:-2px 0 12px">Alle ${openAll.length} offenen anzeigen</button>` : ""}
+
       <div class="sect${rv()}"><span>Live-Strategien</span><span class="mut" style="font-weight:500">seit ${dt(d.live.since)}</span></div>
       ${rows(d.strategies.filter((s) => s.live).map((s) => `<div class="li${rv()}"><div class="av live">${esc(s.name)}</div><div class="main"><div class="ttl">Strategie ${esc(s.name)}</div><div class="sub">${esc(s.desc)}</div></div><div class="end"><div class="a ${cls(s.eur)}">${eur(s.eur)}</div><div class="b mut">Papier-Test</div></div></div>`), isLive ? "Keine Live-Strategie" : "Live ist aus")}
 
@@ -458,48 +530,37 @@ function render() {
         ${d.paused ? `<button class="btn primary" id="resumeBtn">Käufe fortsetzen</button>` : `<button class="btn danger" id="pauseBtn">Käufe pausieren</button>`}
       </div>
       ${d.logs.length ? `<div class="sect${rv()}"><span>Hinweise · 24 h</span></div>${rows(d.logs.slice(0, 5).map((l) => `<div class="li"><div class="av" style="color:${l.level === "error" ? "var(--neg)" : "var(--warn)"}">!</div><div class="main"><div class="ttl" style="font-weight:500;white-space:normal">${esc(l.msg)}</div><div class="sub">${when(l.at)}</div></div></div>`), "")}` : ""}
-      <button class="btn" id="logoutBtn" style="background:none;border:0;color:var(--t3);margin-top:8px">Abmelden</button>`;
+`;
     const hn = $("heroNum"); if (w?.eur != null && hn) { hn.dataset.v = shown.wallet ?? (anim ? 0 : w.eur); countUp(hn, w.eur, eurP); shown.wallet = w.eur; }
     if (anim) setTimeout(() => document.querySelectorAll(".meter i").forEach((i) => i.style.width = i.dataset.w + "%"), 200);
     if ($("pauseBtn")) $("pauseBtn").onclick = async () => { if (await ask("Käufe pausieren?", "Der Bot kauft nichts Neues mehr. Offene Positionen verkauft er weiter mit Stop-Loss und Take-Profit.", "Pausieren", true)) act({ type: "pause" }); };
     if ($("resumeBtn")) $("resumeBtn").onclick = async () => { if (await ask("Käufe fortsetzen?", isLive ? `Die Live-Strategien ${d.live.strategies.join(" + ")} kaufen dann wieder mit echtem Geld.` : "Der Bot kauft wieder im Papier.", "Fortsetzen")) act({ type: "resume" }); };
-    $("logoutBtn").onclick = async () => { if (await ask("Abmelden?", "Du kannst dich jederzeit mit einem neuen Code anmelden.", "Abmelden", true)) logout(); };
+    if ($("allOpen")) $("allOpen").onclick = () => { haptic(); tradeFilter = "open"; firstPaint.trades = false; goTab("trades"); };
   }
 
-  if (tab === "open") {
-    const ord = [...d.open].sort((a, b) => (b.mode === "live") - (a.mode === "live"));
-    const L = ord.filter((p) => p.mode === "live"), P = ord.filter((p) => p.mode !== "live");
-    const item = (p) => `<div class="li tap${rv()}" data-open="${p.id}">${av(p)}<div class="main"><div class="ttl">${esc(p.name)} ${tag(p.mode)}</div><div class="sub">${esc(p.strategy || "")} · seit ${tm(p.opened_at)} · ${dur(p.opened_at)}</div></div>
-      <div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b mut">Hoch ${pct(p.peak, 0)}</div></div></div>`;
-    $("tab-open").innerHTML = `
-      <div class="sect${rv()}"><span>Live</span><span class="mut" style="font-weight:500">${L.length} / ${d.live.max_open || "∞"}</span></div>${rows(L.map(item), "Keine offene Live-Position")}
-      <div class="sect${rv()}"><span>Papier</span><span class="mut" style="font-weight:500">${P.length}</span></div>${rows(P.map(item), "Keine offene Papier-Position")}`;
-  }
-
-  if (tab === "trades") {
+  if (tab === "trades" && tradeFilter === "open") {
+    const L = openAll.filter((p) => p.mode === "live"), P = openAll.filter((p) => p.mode !== "live");
+    $("tab-trades").innerHTML = `
+      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
+      <div class="sect${rv()}" style="margin-top:14px"><span>Live</span><span class="mut" style="font-weight:500">${L.length} / ${d.live.max_open || "∞"}</span></div>${rows(L.map(openItem), "Keine offene Live-Position")}
+      <div class="sect${rv()}"><span>Papier</span><span class="mut" style="font-weight:500">${P.length}</span></div>${rows(P.map(openItem), "Keine offene Papier-Position")}`;
+  } else if (tab === "trades") {
     const list = d.closed.filter((p) => tradeFilter === "all" || (tradeFilter === "live" ? p.mode === "live" : p.mode !== "live"));
     const sum = list.reduce((a, p) => a + (p.eur || 0), 0), wins = list.filter((p) => p.pct > 0).length;
     $("tab-trades").innerHTML = `
-      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
+      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
       <div class="card${rv()}" style="display:flex;justify-content:space-between;align-items:flex-end">
         <div><div class="label">Letzte 48 Stunden</div><div class="num-lg ${cls(sum)}" style="margin-top:4px">${eur(sum)}</div></div>
         <div style="text-align:right"><div class="label">Trades</div><div class="num-lg" style="margin-top:4px">${list.length}<span class="mut" style="font-size:14px;font-weight:500"> · ${list.length ? Math.round(wins / list.length * 100) : 0} %</span></div></div>
       </div>
       ${rows(list.slice(0, 80).map((p) => `<div class="li tap${n < 14 ? rv() : ""}" data-open="${p.id}">${av(p)}<div class="main"><div class="ttl">${esc(p.name)} ${tag(p.mode)}</div><div class="sub">${esc(p.strategy || "")} · ${when(p.closed_at)} · ${esc(EXIT[p.exit] || p.exit || "")}</div></div>
         <div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b ${cls(p.eur)}">${eur(p.eur)}</div></div></div>`), "Keine Trades")}`;
+  }
+  if (tab === "trades") {
     const seg = $("seg"), knob = $("knob");
     const place = () => { const b = seg.querySelector(`[data-f="${tradeFilter}"]`); knob.style.left = b.offsetLeft + "px"; knob.style.width = b.offsetWidth + "px"; };
     seg.querySelectorAll("[data-f]").forEach((b) => { b.classList.toggle("on", b.dataset.f === tradeFilter); b.onclick = () => { haptic(); tradeFilter = b.dataset.f; firstPaint.trades = false; render(); }; });
     requestAnimationFrame(place);
-  }
-
-  if (tab === "strats") {
-    $("tab-strats").innerHTML = `
-      <div class="card${rv()}"><div class="label" style="margin-bottom:12px">Verlauf je Strategie · Papier, ${d.paperEur} € je Trade</div><div id="eq"><div class="skel" style="height:200px"></div></div></div>
-      <div class="sect${rv()}"><span>Rangliste</span><span class="mut" style="font-weight:500">seit Start der Strategie</span></div>
-      ${rows(d.strategies.map((s, i) => `<div class="li${rv()}"><div class="av ${s.live ? "live" : ""}">${esc(s.name)}</div><div class="main"><div class="ttl">${i + 1}. Strategie ${esc(s.name)} ${s.live ? tag("live") : ""}</div><div class="sub">${s.n} Trades · ${s.n ? Math.round(s.wins / s.n * 100) : 0} % Gewinner</div></div>
-        <div class="end"><div class="a ${cls(s.eur)}">${eur(s.eur)}</div></div></div>`), "Keine aktiven Strategien")}`;
-    loadEquity(anim);
   }
 
   document.querySelectorAll("[data-open]").forEach((el) => el.onclick = () => { haptic(); openDetail(Number(el.dataset.open)); });
@@ -526,10 +587,14 @@ async function openDetail(id) {
 }
 function closeDetail(fromPop) {
   detailId = null; clearInterval(detailTimer); $("detail").classList.remove("show");
-  if (fromPop !== true && history.state && history.state.detail) history.back();
+  if (fromPop !== true && history.state && history.state.detail) { skipPop++; history.back(); }
 }
 $("backBtn").onclick = () => closeDetail();
-window.addEventListener("popstate", () => { if ($("detail").classList.contains("show")) closeDetail(true); });
+window.addEventListener("popstate", () => {
+  if (skipPop) { skipPop--; return; }
+  if ($("detail").classList.contains("show")) closeDetail(true);
+  else if ($("page").classList.contains("show")) closePage(true);
+});
 async function refreshDetail(animate) {
   const id = detailId;
   try {
@@ -539,6 +604,9 @@ async function refreshDetail(animate) {
     const res = open ? lv?.pct ?? null : s.exitPct;
     $("dTitle").textContent = s.name; $("dTag").innerHTML = tag(s.mode);
     const ch = tradeChart(s, animate);
+    const w = s.why || {}, num = (v) => v == null ? "–" : Math.round(v).toLocaleString("de-DE");
+    const bk = Object.values(w).some((v) => v != null) ? [["Marktwert", usd(w.mc)], ["Liquidität", usd(w.liq)], ["Holder", num(w.holders)], ["Top 10", w.top10 == null ? "–" : nf(w.top10, 0) + " %"], ["Käufe 5 min", num(w.b5)], ["Kurs 5 min", `<span class="${cls(w.chg5)}">${pct(w.chg5, 0)}</span>`]]
+      .map(([l, v]) => `<div><div class="label">${l}</div><div class="v">${v}</div></div>`).join("") : "";
     const plan = `${s.tp1 < 300 ? `Bei +${s.tp1} % ${s.sellFrac < 1 ? Math.round(s.sellFrac * 100) + " % verkaufen" : "alles verkaufen"}` : "Kein festes Ziel"}${s.trailing ? ", Rest mit Trailing-Stop" : ""} · Stop ${s.sl} %`;
     $("dBody").innerHTML = `
       <div class="card${animate ? " rv" : ""}">
@@ -557,6 +625,7 @@ async function refreshDetail(animate) {
         <div class="kv"><span>Höchststand</span><span class="${cls(s.peakPct)}">${pct(s.peakPct)}</span></div>
         <div class="kv"><span>Plan</span><span>${esc(plan)}</span></div>
       </div>
+      ${bk ? `<div class="sect${animate ? " rv" : ""}" style="animation-delay:100ms;margin-top:18px"><span>Beim Kauf</span></div><div class="list${animate ? " rv" : ""}" style="animation-delay:110ms"><div class="bk">${bk}</div></div>` : ""}
       <div class="list${animate ? " rv" : ""}" style="animation-delay:140ms;display:flex">
         ${[["DexScreener", `https://dexscreener.com/solana/${s.pair || s.mint}`], ["Axiom", `https://axiom.trade/meme/${s.pair || s.mint}`], ["RugCheck", `https://rugcheck.xyz/tokens/${s.mint}`]]
           .map(([t, u], i) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:14px 0;font-size:14px;font-weight:500;${i ? "border-left:1px solid var(--line)" : ""}">${t}</a>`).join("")}
@@ -573,6 +642,423 @@ async function act(body) {
   try { await call("/action", body); toast("Erledigt · der Bot setzt es gleich um"); setTimeout(() => load(), 3500); }
   catch (e) { toast(e.message); }
 }
+
+// ===================== Neue Funktionen (08.12.): Feed, Statistik, Mehr, Face ID =====================
+const IS_APK = !!window.AxiomNative;
+const openExt = (u) => { if (IS_APK && AxiomNative.openExternal) AxiomNative.openExternal(u); else window.open(u, "_blank", "noopener"); };
+const usd = (x) => x == null || !isFinite(x) ? "–" : x >= 1e6 ? `${nf(x / 1e6, 1)} Mio $` : x >= 1e3 ? `${Math.round(x / 1e3)}k $` : `${Math.round(x)} $`;
+const solTx = (x, d = 4) => x == null ? "–" : `${x >= 0 ? "+" : "−"}${nf(x, d)} SOL`;
+const errBox = (m) => `<div class="list"><div class="empty">${esc(m)}</div></div>`;
+const agoS = (t) => { const s = Math.max(0, (Date.now() - toD(t)) / 1000); return s < 45 ? "gerade" : s < 3600 ? `${Math.round(s / 60) || 1} min` : tm(t); };
+const SKEL = `<div class="skel" style="height:140px;margin-bottom:12px"></div><div class="skel" style="height:260px"></div>`;
+const WDN = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const sv = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC = {
+  buy: sv('<path d="M7 17L17 7M9 7h8v8"/>'), up: sv('<path d="M5 12l5 5L20 7"/>'), down: sv('<path d="M7 7l10 10M17 9v8H9"/>'),
+  shield: sv('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'), x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  clock: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), wallet: sv('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>'),
+  pulse: sv('<path d="M22 12h-4l-3 8-6-16-3 8H2"/>'), file: sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>'),
+  face: sv('<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9v4h-1M9.5 15.5c1.4 1 3.6 1 5 0"/>'),
+  inb: sv('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>'), outb: sv('<path d="M12 20V8M7 13l5-5 5 5M5 4h14"/>'), dot: sv('<circle cx="12" cy="12" r="3"/>'),
+};
+const kpi = (l, v, s = "", c = "") => `<div class="kpi"><div class="label">${l}</div><div class="v ${c}">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
+function segHtml(id, opts, val) { return `<div class="seg" id="${id}"><div class="knob"></div>${opts.map(([v, t]) => `<button data-v="${v}" class="${v === val ? "on" : ""}">${t}</button>`).join("")}</div>`; }
+function bindSeg(id, val, cb) {
+  const seg = $(id); if (!seg) return;
+  const knob = seg.querySelector(".knob");
+  requestAnimationFrame(() => { const b = seg.querySelector(`[data-v="${val}"]`); if (b) { knob.style.left = b.offsetLeft + "px"; knob.style.width = b.offsetWidth + "px"; } });
+  seg.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => { if (b.dataset.v === val) return; haptic(); cb(b.dataset.v); });
+}
+function bindOpen(root) {
+  root.querySelectorAll("[data-open]").forEach((el) => el.onclick = () => { haptic(); openDetail(Number(el.dataset.open)); });
+  root.querySelectorAll("[data-ext]").forEach((el) => el.onclick = () => openExt(el.dataset.ext));
+}
+// Allgemeines Blatt von unten
+function openSheet(html) {
+  $("sheetBody").innerHTML = html;
+  const bg = $("sheetBg"), sh = $("sheet");
+  bg.classList.remove("hidden"); sh.classList.remove("hidden");
+  requestAnimationFrame(() => { bg.classList.add("show"); sh.classList.add("show"); });
+  bg.onclick = closeSheet;
+}
+function closeSheet() { const bg = $("sheetBg"), sh = $("sheet"); bg.classList.remove("show"); sh.classList.remove("show"); setTimeout(() => { bg.classList.add("hidden"); sh.classList.add("hidden"); }, 300); }
+
+// ---------- Live-Feed ----------
+let feedData = null, feedFilter = "all";
+async function loadFeed(manual) {
+  if (!token) return;
+  try { feedData = await call("/feed"); if (tab === "feed") renderFeed(); }
+  catch (e) { if (tab === "feed" && (manual || !feedData)) $("tab-feed").innerHTML = errBox(e.message); }
+}
+function feedItem(x) {
+  const [c, ic] = x.k === "kauf" ? ["buy", IC.buy] : x.k === "verkauf" ? [x.pct >= 0 ? "win" : "loss", x.pct >= 0 ? IC.up : IC.down]
+    : x.k === "veto" ? ["veto", IC.shield] : x.k === "nein" ? ["", IC.x] : x.k === "wartet" ? ["wait", IC.clock] : ["win", IC.up];
+  const name = esc(x.name || ((x.mint || "?").slice(0, 6) + "…"));
+  const sub = x.k === "kauf" ? `Gekauft · Strategie ${esc(x.strategy || "–")}${x.mc ? " · MC " + usd(x.mc) : ""}`
+    : x.k === "verkauf" ? `Verkauft · ${esc(x.strategy || "")} · ${esc(EXIT[x.exit] || x.exit || "")}`
+    : x.k === "veto" ? `Veto ${esc(x.strategy || "")}: ${esc(x.why)}` : x.k === "wartet" ? `Wartet: ${esc(x.why)}`
+    : x.k === "nein" ? `Abgelehnt: ${esc(x.why)}` : "Fertig geprüft";
+  const end = x.k === "verkauf" ? `<div class="a ${cls(x.pct)}">${pct(x.pct)}</div><div class="b mut">${agoS(x.t)}</div>`
+    : `<div class="b mut">${agoS(x.t)}</div>${x.mc && x.k !== "kauf" ? `<div class="b mut">${usd(x.mc)}</div>` : ""}`;
+  const attr = x.id ? `data-open="${x.id}"` : x.mint ? `data-ext="https://dexscreener.com/solana/${esc(x.mint)}"` : "";
+  return `<div class="li tap" ${attr}><div class="fi ${c}">${ic}</div><div class="main"><div class="ttl">${name}${x.mode ? " " + tag(x.mode) : ""}</div><div class="sub">${sub}</div></div><div class="end">${end}</div></div>`;
+}
+function renderFeed() {
+  const f = feedData; if (!f) return;
+  const anim = !firstPaint.feed; firstPaint.feed = true;
+  let n = 0; const rv = () => anim ? ` rv d${Math.min(n++, 30)}` : "";
+  const t = f.today, runAge = f.lastRun ? (Date.now() - toD(f.lastRun)) / 1000 : 1e9, ok = runAge < 180;
+  const mx = Math.max(1, ...t.reasons.map((r) => r.n));
+  const list = f.items.filter((x) => feedFilter === "all" || (feedFilter === "trades" ? (x.k === "kauf" || x.k === "verkauf") : feedFilter === "no" ? (x.k === "nein" || x.k === "veto") : x.k === "wartet"));
+  $("tab-feed").innerHTML = `
+    <div class="card${rv()}" style="display:flex;align-items:center;gap:14px;padding:14px 16px">
+      <span class="dot ${ok ? "ok" : "bad"}"></span>
+      <div style="flex:1;min-width:0"><div style="font-weight:600">${ok ? (D && D.paused ? "Bot prüft · Käufe pausiert" : "Bot sucht gerade") : "Bot reagiert nicht"}</div>
+      <div class="mut" style="font-size:13px">Letzter Durchlauf ${f.lastRun ? ago(f.lastRun) : "–"} · ${f.watching} Coins im Echtzeit-Stream</div></div>
+    </div>
+    <div class="sect${rv()}"><span>Heute</span><span class="mut" style="font-weight:500">${t.checked.toLocaleString("de-DE")} Coins gesehen</span></div>
+    <div class="kpis${rv()}">
+      ${kpi("Pump.fun-Kandidaten", t.candidates.toLocaleString("de-DE"), "genauer geprüft")}
+      ${kpi("Abgelehnt", t.rejected.toLocaleString("de-DE"), `${t.waiting} warten noch`)}
+      ${kpi("Vetos", t.vetos, "Signal da, aber blockiert")}
+      ${kpi("Käufe / Verkäufe", `${t.buysLive + t.buysPaper} / ${t.sells}`, `${t.buysLive} live · ${t.buysPaper} Papier`)}
+    </div>
+    ${t.reasons.length ? `<div class="card${rv()}" style="padding:14px 16px"><div class="label" style="margin-bottom:6px">Häufigste Ablehnungsgründe heute</div>${t.reasons.map((r) => `<div class="rbar"><span class="n">${esc(r.r)}</span><span class="b"><i style="width:${Math.round(r.n / mx * 100)}%"></i></span><span class="c">${r.n}</span></div>`).join("")}</div>` : ""}
+    <div class="chips${rv()}">${[["all", "Alle"], ["trades", "Käufe & Verkäufe"], ["no", "Abgelehnt"], ["wait", "Wartet"]].map(([v, l]) => `<button class="cb ${feedFilter === v ? "on" : ""}" data-ff="${v}">${l}</button>`).join("")}</div>
+    ${rows(list.slice(0, 60).map(feedItem), "Gerade nichts in diesem Filter")}
+    <div class="note">Aktualisiert sich alle 10 Sekunden. Antippen: Käufe und Verkäufe öffnen den Trade, alle anderen den Coin auf DexScreener. Coins außerhalb von Pump.fun zählt der Bot nur mit.</div>`;
+  document.querySelectorAll("[data-ff]").forEach((b) => b.onclick = () => { haptic(); feedFilter = b.dataset.ff; renderFeed(); });
+  bindOpen($("tab-feed"));
+}
+
+// ---------- Statistik ----------
+let statsQ = { mode: "paper", days: 7, strategy: "" }, statsData = null, statsKey = "", statsAt = 0;
+function statsHead() {
+  const names = [...new Set([...((D && D.strategies) || []).map((s) => s.name), ...(statsData && statsData.mode === statsQ.mode ? statsData.strategies.map((s) => s.name) : [])])];
+  if (statsQ.strategy && !names.includes(statsQ.strategy)) names.push(statsQ.strategy);
+  return segHtml("sseg", [["paper", "Papier"], ["live", "Live (echtes Geld)"]], statsQ.mode) +
+    `<div class="chips">${[[7, "7 Tage"], [30, "30 Tage"], [0, "Alles"]].map(([v, l]) => `<button class="cb ${statsQ.days === v ? "on" : ""}" data-sd="${v}">${l}</button>`).join("")}<span style="width:1px;background:var(--line2);margin:4px 2px;flex-shrink:0"></span>${[["", "Alle Strategien"], ...names.map((x) => [x, x])].map(([v, l]) => `<button class="cb ${statsQ.strategy === v ? "on" : ""}" data-ss="${esc(v)}">${esc(l)}</button>`).join("")}</div>`;
+}
+function bindStatsHead() {
+  bindSeg("sseg", statsQ.mode, (v) => { statsQ.mode = v; statsQ.strategy = ""; loadStats(); });
+  document.querySelectorAll("[data-sd]").forEach((b) => b.onclick = () => { haptic(); statsQ.days = Number(b.dataset.sd); loadStats(); });
+  document.querySelectorAll("[data-ss]").forEach((b) => b.onclick = () => { haptic(); statsQ.strategy = b.dataset.ss; loadStats(); });
+}
+async function loadStats(force) {
+  if (!token) return;
+  const key = JSON.stringify(statsQ);
+  if (!force && statsData && key === statsKey && Date.now() - statsAt < 60000) { renderStats(); return; }
+  if (key !== statsKey || !statsData) { $("tab-stats").innerHTML = statsHead() + `<div class="skel" style="height:230px;margin-bottom:12px"></div><div class="skel" style="height:170px"></div>`; bindStatsHead(); }
+  try {
+    const d = await call(`/stats?mode=${statsQ.mode}&days=${statsQ.days}&strategy=${encodeURIComponent(statsQ.strategy)}`);
+    if (JSON.stringify(statsQ) !== key) return;
+    statsData = d; statsKey = key; statsAt = Date.now();
+    if (tab === "stats") renderStats();
+  } catch (e) { if (tab === "stats") { $("tab-stats").innerHTML = statsHead() + errBox(e.message); bindStatsHead(); } }
+}
+function calendar(days) {
+  if (!days.length) return "";
+  const mx = Math.max(0.01, ...days.map((x) => Math.abs(x.eur)));
+  const lead = (new Date(days[0].d + "T12:00:00Z").getUTCDay() + 6) % 7;
+  let h = WDN.map((w) => `<div class="hd">${w}</div>`).join("") + `<div class="em"></div>`.repeat(lead);
+  for (const x of days) {
+    const a = x.n ? 0.2 + 0.7 * Math.min(1, Math.abs(x.eur) / mx) : 0;
+    const bg = x.n ? (x.eur >= 0 ? `rgba(31,191,117,${a.toFixed(2)})` : `rgba(240,68,58,${a.toFixed(2)})`) : "var(--s2)";
+    h += `<div style="background:${bg}" data-cal="${x.d}|${x.eur}|${x.n}|${x.w}">${Number(x.d.slice(8))}</div>`;
+  }
+  return `<div class="cal">${h}</div>`;
+}
+function barChart(vals, labels, counts, every = 1) {
+  const W = 340, H = 130, T = 6, B = 18, mx = Math.max(0.01, ...vals.map((v) => Math.abs(v))), bw = W / vals.length, cmax = Math.max(1, ...counts);
+  const neg = vals.some((v, i) => v < 0 && counts[i]), posv = vals.some((v, i) => v > 0 && counts[i]);
+  const base = !neg ? H - B : !posv ? T : T + (H - T - B) / 2, span = neg && posv ? (H - T - B) / 2 : H - T - B;
+  let g = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(255,255,255,.12)"/>`;
+  vals.forEach((v, i) => {
+    const h = Math.abs(v) / mx * span, x = i * bw + bw * 0.18, w = bw * 0.64;
+    if (counts[i]) g += `<rect x="${x.toFixed(1)}" y="${(v >= 0 ? base - h : base).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1.5, h).toFixed(1)}" rx="2" fill="${v >= 0 ? "#1fbf75" : "#f0443a"}" opacity="${(0.5 + 0.5 * counts[i] / cmax).toFixed(2)}"/>`;
+    if (i % every === 0) g += `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 4}" fill="#6b7485" font-size="9" text-anchor="middle">${labels[i]}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${g}</svg>`;
+}
+function bestWorst(list, lab, fmt) {
+  const ok = list.filter((x) => x.n >= 3);
+  if (ok.length < 2) return "";
+  const b = ok.reduce((a, x) => (x.eur > a.eur ? x : a)), w = ok.reduce((a, x) => (x.eur < a.eur ? x : a));
+  return `<div class="mut" style="font-size:12.5px;margin-top:8px">Am besten: <b class="pos">${fmt(b)}</b> (${eur(b.eur)}) · am schlechtesten: <b class="neg">${fmt(w)}</b> (${eur(w.eur)})</div>`;
+}
+function renderStats() {
+  const s = statsData; if (!s) return;
+  const anim = !firstPaint["st" + statsKey]; firstPaint["st" + statsKey] = true;
+  let n = 0; const rv = () => anim ? ` rv d${Math.min(n++, 30)}` : "";
+  const u = s.sum, wr = u.n ? Math.round(u.wins / u.n * 100) : 0;
+  let html = statsHead() + `
+    <div class="card${rv()}" style="padding-bottom:16px">
+      <div class="label">${s.mode === "live" ? "Ergebnis live (echtes Geld, aktueller Kurs)" : `Ergebnis Papier · ${s.eurPer} € je Trade`}${s.strategy ? " · Strategie " + esc(s.strategy) : ""}</div>
+      <div class="hero-num ${cls(u.eur)}">${eur(u.eur)}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="chip neu">${u.n} Trades</span><span class="mut" style="font-size:13px">${wr} % Gewinner${u.rugs ? ` · ${u.rugs} Rugs` : ""}</span></div>
+      ${u.n ? area([{ y: 0 }, ...s.curve.map((p) => ({ y: p.y }))], 340, 90, anim) : `<div class="empty" style="padding:24px 0 6px">Keine Trades in diesem Zeitraum.</div>`}
+    </div>`;
+  if (u.n) {
+    html += `<div class="kpis${rv()}">
+        ${kpi("Ø pro Trade", pct(u.avgPct), "nach Gebühren", cls(u.avgPct))}
+        ${kpi("Profit-Faktor", u.pf == null ? "–" : nf(u.pf, 2), "über 1 = Plus", u.pf == null ? "" : u.pf >= 1 ? "pos" : "neg")}
+        ${kpi("Ø Gewinn", pct(u.avgWin), `${u.wins} Gewinner`, "pos")}
+        ${kpi("Ø Verlust", pct(u.avgLoss), `${u.n - u.wins} Verlierer`, "neg")}
+        ${kpi("Größter Rückgang", eur(u.maxDD), "vom Höchststand", u.maxDD < 0 ? "neg" : "")}
+        ${kpi("Ø Haltedauer", u.holdMin != null ? u.holdMin + " min" : "–", u.rugs ? `${Math.round(u.rugs / u.n * 100)} % Rugs` : "keine Rugs")}
+      </div>
+      ${rows([[s.best, "Bester Trade"], [s.worst, "Schlechtester Trade"]].filter(([x]) => x).map(([x, l]) => `<div class="li tap" data-open="${x.id}"><div class="av">${esc(String(x.name || "?").slice(0, 2).toUpperCase())}</div><div class="main"><div class="ttl">${esc(x.name)}</div><div class="sub">${l} · ${esc(x.strategy || "")} · ${when(x.t)}</div></div><div class="end"><div class="a ${cls(x.pct)}">${pct(x.pct)}</div><div class="b ${cls(x.eur)}">${eur(x.eur)}</div></div></div>`), "")}
+      <div class="sect${rv()}"><span>Tage</span><span class="mut" style="font-weight:500">Antippen für Details</span></div>
+      <div class="card${rv()}">${calendar(s.days_)}</div>
+      <div class="sect${rv()}"><span>Uhrzeit beim Kauf</span></div>
+      <div class="card${rv()}">${barChart(s.hours.map((h) => h.eur), s.hours.map((h) => h.h), s.hours.map((h) => h.n), 3)}${bestWorst(s.hours, "h", (x) => `${x.h}–${x.h + 1} Uhr`)}</div>
+      <div class="sect${rv()}"><span>Wochentag</span></div>
+      <div class="card${rv()}">${barChart(s.weekdays.map((h) => h.eur), s.weekdays.map((h) => h.d), s.weekdays.map((h) => h.n))}${bestWorst(s.weekdays, "d", (x) => x.d)}</div>
+      <div class="sect${rv()}"><span>Verkaufsgründe</span></div>
+      ${rows(s.exits.map((e) => `<div class="li"><div class="main"><div class="ttl" style="font-weight:500">${esc(EXIT[e.k] || e.k)}</div><div class="sub">${e.n} Trades · ${Math.round(e.n / u.n * 100)} %</div></div><div class="end"><div class="a ${cls(e.eur)}">${eur(e.eur)}</div></div></div>`))}
+      ${s.strategy ? "" : `<div class="sect${rv()}"><span>Strategien</span><span class="mut" style="font-weight:500">${s.days ? `letzte ${s.days} Tage` : "gesamt"}</span></div>
+      ${rows(s.strategies.map((x, i) => `<div class="li tap" data-strat="${esc(x.name)}"><div class="av ${x.active ? "" : ""}">${esc(x.name)}</div><div class="main"><div class="ttl">${i + 1}. Strategie ${esc(x.name)} ${x.active ? "" : `<span class="tag pause">Pause</span>`}</div><div class="sub">${x.n} Trades · ${Math.round(x.w / x.n * 100)} % Gewinner${x.rugs ? ` · ${x.rugs} Rugs` : ""}</div></div><div class="end"><div class="a ${cls(x.eur)}">${eur(x.eur)}</div><div class="b ${cls(x.avg)}">Ø ${pct(x.avg)}</div></div></div>`))}`}`;
+  }
+  if (s.mode === "paper" && !s.strategy) html += `<div class="sect${rv()}"><span>Verlauf je Strategie</span><span class="mut" style="font-weight:500">seit Start der Strategie</span></div><div class="card${rv()}"><div class="label" style="margin-bottom:12px">Papier, ${s.eurPer} € je Trade</div><div id="eq"><div class="skel" style="height:200px"></div></div></div>`;
+  $("tab-stats").innerHTML = html;
+  bindStatsHead(); bindOpen($("tab-stats"));
+  document.querySelectorAll("[data-strat]").forEach((el) => el.onclick = () => { haptic(); statsQ.strategy = el.dataset.strat; window.scrollTo({ top: 0, behavior: "smooth" }); loadStats(); });
+  document.querySelectorAll("[data-cal]").forEach((el) => el.onclick = () => { const [d, e, k, w] = el.dataset.cal.split("|"); toast(`${d.slice(8)}.${d.slice(5, 7)}.: ${Number(k) ? `${eur(Number(e))} · ${k} Trades · ${w} ✓` : "keine Trades"}`); });
+  if ($("eq")) loadEquity(anim);
+}
+
+// ---------- Mehr: Wallet, System, Export, Face ID ----------
+let sysOk = null, sysAt = 0;
+function renderMore() {
+  const anim = !firstPaint.more; firstPaint.more = true;
+  const items = [
+    ["wallet", IC.wallet, "Wallet", "Guthaben, Verlauf, Ein- und Auszahlungen, Gebühren"],
+    ["system", IC.pulse, "Systemstatus", sysOk == null ? "Bot, Stream, Verbindungen, Fehler" : sysOk ? "Alles läuft" : "Es gibt ein Problem, antippen"],
+    ["export", IC.file, "Steuer-Export", "Live-Trades als CSV mit Euro-Werten"],
+    ["security", IC.face, IS_APK ? "Fingerabdruck & Gesicht" : "Face ID & Fingerabdruck", IS_APK ? "App mit Fingerabdruck oder Gesicht sperren" : "Ohne Code anmelden, auch für mehrere Personen"],
+  ];
+  $("tab-more").innerHTML = `<div class="sect${anim ? " rv" : ""}"><span>Mehr</span></div>` +
+    rows(items.map(([k, ic, t, s]) => `<div class="li tap${anim ? " rv" : ""}" data-page="${k}"><div class="fi ${k === "system" && sysOk != null ? (sysOk ? "win" : "loss") : ""}">${ic}</div><div class="main"><div class="ttl">${t}</div><div class="sub">${s}</div></div><div class="end mut" style="font-size:20px">›</div></div>`)) +
+    `<button class="btn" id="logoutBtn" style="margin-top:8px">Abmelden</button><div class="note" style="text-align:center;margin-top:18px">Axiom · ${IS_APK ? "Android-App" : "Web-App"}${localStorage.getItem("axiom_pk_name") ? " · " + esc(localStorage.getItem("axiom_pk_name")) : ""}</div>`;
+  document.querySelectorAll("[data-page]").forEach((el) => el.onclick = () => { haptic(); openPage(el.dataset.page); });
+  $("logoutBtn").onclick = async () => { if (await ask("Abmelden?", "Du kannst dich jederzeit wieder anmelden.", "Abmelden", true)) logout(); };
+  if (Date.now() - sysAt > 120000) { sysAt = Date.now(); call("/system").then((s) => { const was = sysOk; sysOk = s.ok; if (tab === "more" && was !== sysOk) renderMore(); }).catch(() => {}); }
+}
+const PAGE_T = { wallet: "Wallet", system: "Systemstatus", export: "Steuer-Export", security: IS_APK ? "Fingerabdruck & Gesicht" : "Face ID & Fingerabdruck" };
+let pageKey = null;
+function openPage(key) {
+  pageKey = key; $("pTitle").textContent = PAGE_T[key] || ""; $("pBody").innerHTML = SKEL;
+  $("page").scrollTop = 0; $("page").classList.add("show");
+  if (!(history.state && history.state.page)) history.pushState({ page: 1 }, "");
+  PAGES[key]();
+}
+function closePage(fromPop) {
+  if (!$("page").classList.contains("show")) return;
+  pageKey = null; $("page").classList.remove("show");
+  if (fromPop !== true && history.state && history.state.page) { skipPop++; history.back(); }
+}
+$("pBack").onclick = () => closePage();
+
+const TXI = { buy: ["buy", IC.buy], sell: ["win", IC.up], in: ["win", IC.inb], out: ["loss", IC.outb], close: ["", IC.dot], fail: ["loss", IC.x], other: ["", IC.dot] };
+const PAGES = {
+  async wallet() {
+    try {
+      const w = await call("/wallet"); if (pageKey !== "wallet") return;
+      if (w.error) { $("pBody").innerHTML = errBox(w.error); return; }
+      const since = w.sinceStart;
+      $("pBody").innerHTML = `
+        <div class="card"><div class="label">Bot-Wallet (Live)</div><div class="hero-num">${w.eur != null ? eurP(w.eur) : "–"}</div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="chip neu">${w.bal != null ? nf(w.bal, 4) + " SOL" : "–"}</span>${since != null ? `<span class="chip ${since >= 0 ? "pos" : "neg"}">${solTx(since)} seit Live-Start</span>` : ""}</div>
+          ${area(w.hist.map((p) => ({ y: p.sol })), 340, 90, true, false)}
+          <div class="mut" style="font-size:11.5px;margin-top:6px">Guthaben-Verlauf aus allen Transaktionen${w.pending ? ` · lädt noch ${w.pending} …` : ""}</div></div>
+        <div class="kpis">
+          ${kpi("Einzahlungen", nf(w.deposits, 4) + " SOL")}
+          ${kpi("Auszahlungen", nf(w.withdrawals, 4) + " SOL")}
+          ${kpi("Netzwerk-Gebühren", nf(w.fees, 4) + " SOL", w.feesEur != null ? "≈ " + eurP(w.feesEur) : "")}
+          ${kpi("Transaktionen", w.nTx, `${w.nTrades} Trades · ${w.nFail} Fehler`)}
+        </div>
+        <div class="card" style="padding:14px 16px"><div class="label">Adresse</div><div class="addr" style="margin:6px 0 12px">${esc(w.addr)}</div>
+          <div style="display:flex;gap:10px"><button class="btn" id="wCopy" style="padding:11px">Kopieren</button><button class="btn" id="wScan" style="padding:11px">Auf Solscan</button></div></div>
+        <div class="sect"><span>Transaktionen</span><span class="mut" style="font-weight:500">neueste zuerst</span></div>
+        ${rows(w.txs.map((x) => { const [c, ic] = x.k === "sell" ? (x.sol >= 0 ? ["win", IC.up] : ["loss", IC.down]) : TXI[x.k] || TXI.other;
+          return `<div class="li tap" data-ext="https://solscan.io/tx/${esc(x.sig)}"><div class="fi ${c}">${ic}</div><div class="main"><div class="ttl">${esc(x.label)}${x.name ? " · " + esc(x.name) : ""}</div><div class="sub">${when(x.t)} · Gebühr ${nf(x.fee, 6)} SOL</div></div><div class="end"><div class="a ${cls(x.sol)}">${solTx(x.sol)}</div></div></div>`; }), "Noch keine Transaktionen")}
+        <div class="note">Antippen öffnet die Transaktion auf Solscan.</div>`;
+      bindOpen($("pBody"));
+      $("wCopy").onclick = async () => { try { await navigator.clipboard.writeText(w.addr); toast("Adresse kopiert"); } catch (e) { if (IS_APK && AxiomNative.copy) { AxiomNative.copy(w.addr); toast("Adresse kopiert"); } else toast("Kopieren nicht möglich"); } };
+      $("wScan").onclick = () => openExt(`https://solscan.io/account/${w.addr}`);
+      if (w.pending) setTimeout(() => { if (pageKey === "wallet") PAGES.wallet(); }, 1500);
+    } catch (e) { if (pageKey === "wallet") $("pBody").innerHTML = errBox(e.message); }
+  },
+  async system() {
+    try {
+      const s = await call("/system"); if (pageKey !== "system") return;
+      sysOk = s.ok; sysAt = Date.now();
+      const bad = s.checks.filter((c) => !c.ok);
+      const JOBN = { "axiom-bot": "Bot-Lauf", "axiom-stream": "Echtzeit-Stream", "axiom-trades-compact": "Daten verdichten", "axiom-bot-cleanup": "Aufräumen" };
+      const CRON = { "* * * * *": "jede Minute", "*/15 * * * *": "alle 15 Minuten", "17 3 * * *": "täglich nachts" };
+      const use = s.db.mb != null ? Math.min(100, s.db.mb / s.db.limit * 100) : 0;
+      $("pBody").innerHTML = `
+        <div class="card" style="display:flex;gap:14px;align-items:center"><span class="dot ${s.ok ? "ok" : "bad"}"></span><div><div style="font-weight:600;font-size:17px">${s.ok ? "Alles läuft" : `${bad.length} ${bad.length === 1 ? "Problem" : "Probleme"}`}</div><div class="mut" style="font-size:13px">Geprüft um ${tm(s.now)} Uhr</div></div></div>
+        ${rows(s.checks.map((c) => `<div class="li"><span class="dot ${c.ok ? "ok" : "bad"}"></span><div class="main"><div class="ttl" style="font-weight:500">${esc(c.label)}</div><div class="sub" style="white-space:normal">${esc(c.detail)}</div></div></div>`))}
+        <div class="sect"><span>Zeitpläne</span></div>
+        ${rows(s.jobs.map((j) => `<div class="li"><span class="dot ${j.active && j.status !== "failed" ? "ok" : "bad"}"></span><div class="main"><div class="ttl" style="font-weight:500">${esc(JOBN[j.name] || j.name)}</div><div class="sub">${esc(CRON[j.schedule] || j.schedule)}${j.at ? " · zuletzt " + when(j.at) : ""}</div></div><div class="end mut" style="font-size:12.5px">${j.status === "succeeded" ? "ok" : esc(j.status || "–")}</div></div>`), "Keine Zeitpläne gefunden")}
+        <div class="sect"><span>Datenbank</span><span class="mut" style="font-weight:500">${s.db.mb != null ? nf(s.db.mb, 0) : "?"} von ${s.db.limit} MB</span></div>
+        <div class="card" style="padding:14px 16px"><div class="meter" style="margin-top:0"><i style="width:${use}%;background:${use > 85 ? "var(--neg)" : use > 70 ? "var(--warn)" : "var(--pos)"}"></i></div>
+          ${(s.db.tables || []).slice(0, 4).map((t) => `<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:10px"><span class="t2">${esc(t.t)}</span><span class="mut">${nf(t.mb, 1)} MB</span></div>`).join("")}</div>
+        <div class="sect"><span>Fehler & Warnungen · 24 h</span><span class="mut" style="font-weight:500">${s.errors.n} / ${s.errors.warn}</span></div>
+        ${s.errors.last.length ? rows(s.errors.last.map((l) => `<div class="li"><div class="fi ${l.level === "error" ? "loss" : "veto"}" style="font-weight:700">!</div><div class="main"><div class="ttl" style="font-weight:500;white-space:normal">${esc(l.msg)}</div><div class="sub">${when(l.at)}</div></div></div>`)) : `<div class="list"><div class="empty">Keine Fehler in den letzten 24 Stunden.</div></div>`}
+        <button class="btn" id="sysRe">Neu prüfen</button>`;
+      $("sysRe").onclick = () => { haptic(); $("pBody").innerHTML = SKEL; PAGES.system(); };
+    } catch (e) { if (pageKey === "system") $("pBody").innerHTML = errBox(e.message); }
+  },
+  async export() {
+    try {
+      const x = await call("/export/info"); if (pageKey !== "export") return;
+      $("pBody").innerHTML = `
+        <div class="card"><div class="label">Live-Trades (echtes Geld)</div><div class="hero-num">${x.n}</div>
+          <div class="mut" style="font-size:13px;margin-top:6px">${x.first ? `${dt(x.first)} bis ${dt(x.last)} · ` : ""}Ergebnis ${solTx(x.solRes)}</div></div>
+        ${x.n ? `<div class="sect"><span>Herunterladen</span></div>${[...x.years.map((y) => [y, `CSV ${y}`]), ...(x.years.length > 1 ? [[0, "Alle Jahre"]] : [])].map(([y, l], i) => `<div id="ex${y}" style="margin-bottom:10px"><button class="btn ${i ? "" : "primary"}" data-year="${y}">${l} erstellen</button></div>`).join("")}` : ""}
+        <div class="sect"><span>Was drinsteht</span></div>
+        <div class="card" style="font-size:14px;color:var(--t2);line-height:1.55">Je Trade: Token, Kauf- und Verkaufszeit, Einsatz und Erlös in SOL und Euro (SOL/EUR-Stundenkurs von Kraken zum jeweiligen Zeitpunkt), Ergebnis, Netzwerk-Gebühren und die Transaktions-Signaturen zum Nachprüfen auf Solscan. Öffnet sich in Excel oder Numbers.</div>
+        <div class="note">Nur Live-Trades, keine Papier-Trades. Keine Steuerberatung, bitte mit deinem Steuerberater abstimmen.</div>`;
+      document.querySelectorAll("[data-year]").forEach((b) => b.onclick = async () => {
+        haptic(); const y = b.dataset.year; b.disabled = true; b.textContent = "Wird erstellt …";
+        try {
+          const j = await call("/export/ticket", { year: Number(y) || null });
+          // zweiter Schritt als echter Link: Safari/Android öffnen ihn im Browser und laden die Datei herunter
+          $("ex" + y).innerHTML = `<a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener" style="color:#fff">${IC.inb.replace("<svg", '<svg width="18" height="18"')} Jetzt herunterladen</a><div class="mut" style="font-size:12px;text-align:center;margin-top:6px">Link gilt 2 Minuten</div>`;
+        } catch (e) { b.disabled = false; b.textContent = "Nochmal versuchen"; toast(e.message); }
+      });
+    } catch (e) { if (pageKey === "export") $("pBody").innerHTML = errBox(e.message); }
+  },
+  async security() {
+    if (IS_APK) return apkSecurity();
+    const sup = await pkSupported();
+    let info = null; try { info = await call("/passkeys"); } catch (e) { /* unten Hinweis */ }
+    if (pageKey !== "security") return;
+    const mine = localStorage.getItem("axiom_pk_name"), mineId = localStorage.getItem("axiom_pk_id");
+    $("pBody").innerHTML = `
+      <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="fi buy">${IC.face}</div><div style="flex:1"><div style="font-weight:600">${sup ? (mine ? "Eingerichtet" : "Noch nicht eingerichtet") : "Auf diesem Gerät nicht verfügbar"}</div>
+        <div class="mut" style="font-size:13px">${sup ? (mine ? `Dieses Gerät meldet <b>${esc(mine)}</b> mit Face ID / Fingerabdruck an.` : "Danach meldest du dich ohne Telegram-Code an.") : "Öffne die App vom Home-Bildschirm (iPhone: Safari, Android: Chrome)."}</div></div></div>
+        ${sup ? `<button class="btn primary" id="pkAdd" style="margin-top:16px">${mine ? "Weitere Person auf diesem Gerät" : "Dieses Gerät einrichten"}</button>` : ""}</div>
+      ${sup && mine ? `<div class="card" style="display:flex;align-items:center;gap:12px;padding:14px 16px"><div style="flex:1"><div style="font-weight:600">Beim Öffnen sperren</div><div class="mut" style="font-size:13px">Nach dem Start und nach 5 Minuten im Hintergrund Face ID / Fingerabdruck verlangen</div></div><button class="sw ${LOCK() ? "on" : ""}" id="lockSw" aria-label="Sperre"></button></div>` : ""}
+      <div class="sect"><span>Eingerichtete Zugänge</span><span class="mut" style="font-weight:500">${info ? info.passkeys.length : "–"}</span></div>
+      ${rows((info ? info.passkeys : []).map((k) => `<div class="li"><div class="av ${k.id === mineId ? "live" : ""}">${esc(String(k.name).slice(0, 2).toUpperCase())}</div><div class="main"><div class="ttl">${esc(k.name)}${k.id === mineId ? ' <span class="tag live">Dieses Gerät</span>' : ""}</div><div class="sub">${esc(k.device || "Gerät")} · ${k.last ? "zuletzt " + when(k.last) : "seit " + toD(k.at).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", ...TZ })}</div></div><button class="btn danger" data-del="${esc(k.id)}" data-name="${esc(k.name)}" style="width:auto;padding:8px 12px;font-size:13px">Entfernen</button></div>`), "Noch keine Zugänge")}
+      <div class="note"><b>Mehrere Personen:</b> Jeder richtet auf seinem Handy einen eigenen Zugang mit seinem Namen ein, z. B. „Max“ und „Kollege“. Dafür meldet man sich dort einmal mit Telegram-Code an. Teilt ihr euch ein Handy: in den Handy-Einstellungen den zweiten Fingerabdruck bzw. bei Face ID ein „alternatives Erscheinungsbild“ hinzufügen, dann klappt es für beide.</div>
+      <div class="sect"><span>Letzte Anmeldungen</span></div>
+      ${rows((info ? info.sessions : []).slice().reverse().slice(0, 8).map((x) => `<div class="li"><div class="main"><div class="ttl" style="font-weight:500">${x.via === "passkey" ? esc(x.who) : "Telegram-Code"}</div><div class="sub">${x.via === "passkey" ? "Face ID / Fingerabdruck" : "Code aus dem Telegram-Bot"} · ${when(x.at)}</div></div></div>`), "–")}
+      <div class="note">Handy verloren? Schreib dem Telegram-Bot <b>/app_abmelden</b>. Das meldet alle Geräte ab und löscht alle Zugänge.</div>`;
+    if ($("pkAdd")) $("pkAdd").onclick = () => pkSetup();
+    if ($("lockSw")) $("lockSw").onclick = () => { haptic(); localStorage.setItem("axiom_lock", LOCK() ? "0" : "1"); saveToken(token); $("lockSw").classList.toggle("on", LOCK()); toast(LOCK() ? "Sperre an" : "Sperre aus"); };
+    document.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+      if (!(await ask("Zugang entfernen?", `${b.dataset.name} kann sich danach nicht mehr mit Face ID / Fingerabdruck anmelden (Telegram-Code geht weiter).`, "Entfernen", true))) return;
+      try {
+        await call("/passkey/delete", { id: b.dataset.del });
+        if (b.dataset.del === localStorage.getItem("axiom_pk_id")) { localStorage.removeItem("axiom_pk_id"); localStorage.removeItem("axiom_pk_name"); localStorage.setItem("axiom_lock", "0"); saveToken(token); }
+        toast("Entfernt"); PAGES.security();
+      } catch (e) { toast(e.message); }
+    });
+  },
+};
+
+// ---------- Face ID / Fingerabdruck (Passkeys) ----------
+const b64uToBuf = (s) => Uint8Array.from(atob(String(s).replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(s).length + 3) % 4)), (c) => c.charCodeAt(0)).buffer;
+const bufToB64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+let _pkSup = null;
+async function pkSupported() {
+  if (_pkSup != null) return _pkSup;
+  try { _pkSup = !IS_APK && location.protocol === "https:" && !!window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); }
+  catch (e) { _pkSup = false; }
+  return _pkSup;
+}
+const deviceName = () => { const u = navigator.userAgent; const d = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iPad" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "Mac" : /Windows/.test(u) ? "Windows" : "Gerät";
+  return d + (matchMedia("(display-mode: standalone)").matches || navigator.standalone ? " · App" : " · Browser"); };
+function pkErr(e) {
+  if (e && e.name === "NotAllowedError") return "Abgebrochen oder nicht bestätigt.";
+  if (e && e.name === "InvalidStateError") return "Auf diesem Gerät ist schon ein Zugang eingerichtet.";
+  return (e && e.message) || "Fehler";
+}
+function pkSetup() {
+  openSheet(`<div style="font-size:18px;font-weight:600">Face ID / Fingerabdruck einrichten</div>
+    <div class="t2" style="margin-top:8px;font-size:14.5px">Wie heißt du? Der Name steht in der Liste der Zugänge, damit ihr seht, wer sich angemeldet hat.</div>
+    <input class="inp" id="pkName" maxlength="30" placeholder="z. B. Max oder Kollege" autocomplete="name">
+    <button class="btn primary" id="pkNext">Weiter</button><button class="btn" id="pkNo" style="margin-top:10px;background:none;border:0">Abbrechen</button><div id="pkMsg" class="mut" style="margin-top:10px;font-size:13px;min-height:18px"></div>`);
+  $("pkNo").onclick = closeSheet;
+  $("pkNext").onclick = async () => {
+    const name = $("pkName").value.trim();
+    if (!name) { $("pkMsg").textContent = "Bitte einen Namen eingeben."; return; }
+    $("pkNext").disabled = true; $("pkMsg").textContent = "Einen Moment …"; $("pkName").blur();
+    let o;
+    try { o = await call("/passkey/register/options", { name }); } catch (e) { $("pkNext").disabled = false; $("pkMsg").textContent = e.message; return; }
+    // Face ID muss direkt aus einem Tippen kommen: deshalb ein zweiter Knopf
+    $("sheetBody").innerHTML = `<div style="font-size:18px;font-weight:600">Fast fertig, ${esc(name)}</div><div class="t2" style="margin-top:8px;font-size:14.5px">Tippe auf den Knopf und bestätige mit Face ID oder Fingerabdruck.</div>
+      <button class="btn primary" id="pkGo" style="margin-top:20px">${IC.face.replace("<svg", '<svg width="20" height="20"')} Jetzt einrichten</button><button class="btn" id="pkNo2" style="margin-top:10px;background:none;border:0">Abbrechen</button><div id="pkMsg" class="mut" style="margin-top:10px;font-size:13px;min-height:18px"></div>`;
+    $("pkNo2").onclick = closeSheet;
+    $("pkGo").onclick = async () => {
+      haptic();
+      try {
+        const pub = { ...o, challenge: b64uToBuf(o.challenge), user: { ...o.user, id: b64uToBuf(o.user.id) }, excludeCredentials: (o.excludeCredentials || []).map((c) => ({ ...c, id: b64uToBuf(c.id) })) };
+        const cred = await navigator.credentials.create({ publicKey: pub });
+        const r = cred.response;
+        await call("/passkey/register/verify", { name, device: deviceName(), credential: { id: cred.id, rawId: bufToB64u(cred.rawId), type: cred.type, authenticatorAttachment: cred.authenticatorAttachment || undefined, clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {},
+          response: { clientDataJSON: bufToB64u(r.clientDataJSON), attestationObject: bufToB64u(r.attestationObject), transports: r.getTransports ? r.getTransports() : [] } } });
+        localStorage.setItem("axiom_pk_name", name); localStorage.setItem("axiom_pk_id", cred.id);
+        closeSheet(); toast("Eingerichtet ✓ Nächstes Mal ohne Code"); if (pageKey === "security") PAGES.security();
+      } catch (e) { $("pkMsg").textContent = pkErr(e); }
+    };
+  };
+}
+let pkOpts = null, pkOptsAt = 0;
+async function pkPrefetch() {
+  if (!(await pkSupported())) return;
+  try { pkOpts = await call("/login/passkey/options", {}); pkOptsAt = Date.now(); $("pkLbl").textContent = /iPhone|iPad|Mac/.test(navigator.userAgent) ? "Mit Face ID / Touch ID anmelden" : "Mit Fingerabdruck anmelden"; $("pkLogin").classList.remove("hidden"); $("pkOr").classList.remove("hidden"); }
+  catch (e) { pkOpts = null; $("pkLogin").classList.add("hidden"); $("pkOr").classList.add("hidden"); }
+}
+$("pkLogin").onclick = async () => {
+  haptic();
+  if (!pkOpts || Date.now() - pkOptsAt > 240000) { $("loginMsg").textContent = "Einen Moment …"; await pkPrefetch(); $("loginMsg").textContent = ""; if (!pkOpts) return; }
+  const o = pkOpts; pkOpts = null;
+  try {
+    const cred = await navigator.credentials.get({ publicKey: { ...o, challenge: b64uToBuf(o.challenge), allowCredentials: (o.allowCredentials || []).map((c) => ({ ...c, id: b64uToBuf(c.id) })) } });
+    const r = cred.response;
+    const j = await call("/login/passkey/verify", { credential: { id: cred.id, rawId: bufToB64u(cred.rawId), type: cred.type, authenticatorAttachment: cred.authenticatorAttachment || undefined, clientExtensionResults: {},
+      response: { clientDataJSON: bufToB64u(r.clientDataJSON), authenticatorData: bufToB64u(r.authenticatorData), signature: bufToB64u(r.signature), userHandle: r.userHandle ? bufToB64u(r.userHandle) : undefined } } });
+    localStorage.setItem("axiom_pk_name", j.who); localStorage.setItem("axiom_pk_id", cred.id);
+    $("loginMsg").textContent = ""; saveToken(j.token); start();
+  } catch (e) { $("loginMsg").textContent = pkErr(e); pkPrefetch(); }
+};
+setInterval(() => { if (!$("login").classList.contains("hidden") && (!pkOpts || Date.now() - pkOptsAt > 240000)) pkPrefetch(); }, 60000);
+async function offerPk() {
+  if (!(await pkSupported()) || localStorage.getItem("axiom_pk_name") || localStorage.getItem("axiom_pk_skip")) return;
+  openSheet(`<div style="font-size:18px;font-weight:600">Nächstes Mal ohne Code?</div><div class="t2" style="margin:8px 0 20px;font-size:14.5px">Richte Face ID oder Fingerabdruck ein. Dann meldest du dich mit einem Blick oder Finger an.</div>
+    <button class="btn primary" id="ofYes">Einrichten</button><button class="btn" id="ofNo" style="margin-top:10px;background:none;border:0">Später</button>`);
+  $("ofYes").onclick = () => pkSetup();
+  $("ofNo").onclick = () => { localStorage.setItem("axiom_pk_skip", "1"); closeSheet(); };
+}
+// App-Sperre: Schlüssel nur für diese Sitzung merken; nach 5 Minuten im Hintergrund neu entsperren
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (LOCK() && token && hiddenAt && Date.now() - hiddenAt > 5 * 60000) { saveToken(""); clearInterval(timer); closeDetail(true); closePage(true); showLogin(); }
+});
+
+// ---------- Android-App: Sperre mit Fingerabdruck / Gesicht (über Android selbst) ----------
+window.onAxiomLock = () => { if (pageKey === "security") apkSecurity(); };
+async function apkSecurity() {
+  let info = null; try { info = await call("/passkeys"); } catch (e) { /* egal */ }
+  if (pageKey !== "security") return;
+  const avail = !!(AxiomNative.bioAvailable && AxiomNative.bioAvailable()), on = !!(AxiomNative.lockEnabled && AxiomNative.lockEnabled());
+  $("pBody").innerHTML = `
+    <div class="card" style="display:flex;align-items:center;gap:12px;padding:16px"><div class="fi buy">${IC.face}</div><div style="flex:1"><div style="font-weight:600">App sperren</div><div class="mut" style="font-size:13px">${avail ? "Beim Öffnen und nach 1 Minute im Hintergrund Fingerabdruck oder Gesicht verlangen" : "Auf diesem Handy ist kein Fingerabdruck / Gesicht / PIN eingerichtet."}</div></div>${avail ? `<button class="sw ${on ? "on" : ""}" id="apkSw" aria-label="Sperre"></button>` : ""}</div>
+    <div class="note"><b>Mehrere Personen:</b> Android akzeptiert alle Fingerabdrücke und Gesichter, die in den Handy-Einstellungen gespeichert sind. Teilt ihr euch ein Handy, fügt dort den zweiten Fingerabdruck hinzu. Hat jeder sein eigenes Handy, schaltet jeder die Sperre bei sich ein. Klappt der Finger nicht, geht auch die Handy-PIN.</div>
+    <div class="sect"><span>Letzte Anmeldungen</span></div>
+    ${rows((info ? info.sessions : []).slice().reverse().slice(0, 8).map((x) => `<div class="li"><div class="main"><div class="ttl" style="font-weight:500">${x.via === "passkey" ? esc(x.who) : "Telegram-Code"}</div><div class="sub">${x.via === "passkey" ? "Face ID / Fingerabdruck" : "Code aus dem Telegram-Bot"} · ${when(x.at)}</div></div></div>`), "–")}
+    <div class="note">Handy verloren? Schreib dem Telegram-Bot <b>/app_abmelden</b>. Das meldet alle Geräte ab.</div>`;
+  if ($("apkSw")) $("apkSw").onclick = () => { haptic(); AxiomNative.setLock(!on); };
+}
+
+// Feed aktualisiert sich alle 10 Sekunden, solange er offen ist
+setInterval(() => { if (!document.hidden && token && tab === "feed" && !$("app").classList.contains("hidden")) loadFeed(); }, 10000);
 
 // ---------- Laden, Ziehen zum Aktualisieren ----------
 let fails = 0, loading = false;
@@ -592,16 +1078,22 @@ async function load(manual, retry = 0) {
   } finally { loading = false; }
 }
 let py = null, pulling = false;
-window.addEventListener("touchstart", (e) => { py = window.scrollY <= 0 && !$("detail").classList.contains("show") && !$("sheet").classList.contains("show") && token ? e.touches[0].clientY : null; }, { passive: true });
+window.addEventListener("touchstart", (e) => { py = window.scrollY <= 0 && !$("detail").classList.contains("show") && !$("page").classList.contains("show") && !$("sheet").classList.contains("show") && token ? e.touches[0].clientY : null; }, { passive: true });
 window.addEventListener("touchmove", (e) => { if (py == null) return; const dy = e.touches[0].clientY - py; if (dy > 0) { $("ptr").style.height = Math.min(60, dy * .4) + "px"; pulling = dy > 120; } }, { passive: true });
 window.addEventListener("touchend", async () => {
   if (py == null) return; py = null;
-  if (pulling) { haptic(); $("ptr").style.height = "44px"; eqCache = null; await load(true); }
+  if (pulling) {
+    haptic(); $("ptr").style.height = "44px"; eqCache = null;
+    if (tab === "feed") { await loadFeed(true); toast("Aktualisiert"); }
+    else if (tab === "stats") { await loadStats(true); toast("Aktualisiert"); }
+    else if (tab === "more") { sysAt = 0; renderMore(); await load(true); }
+    else await load(true);
+  }
   $("ptr").style.height = "0"; pulling = false;
 });
 
 function start() {
-  showApp(); firstPaint = {};
+  showApp(); firstPaint = {}; if (tab !== "home") showTab();
   $("tab-home").innerHTML = `<div class="skel" style="height:260px;margin-bottom:12px"></div><div class="skel" style="height:64px;margin-bottom:12px"></div><div class="skel" style="height:140px"></div>`;
   load(); clearInterval(timer);
   timer = setInterval(() => { if (!document.hidden) load(); }, 15000);
@@ -612,21 +1104,22 @@ window.addEventListener("online", () => { if (token) load(); });
 window.axiomBack = () => {
   if ($("sheet").classList.contains("show")) { $("sheetBg").click(); return true; }
   if ($("detail").classList.contains("show")) { closeDetail(); return true; }
+  if ($("page").classList.contains("show")) { closePage(); return true; }
   if (tab !== "home") { document.querySelector('nav button[data-tab="home"]').click(); return true; }
   return false;
 };
 token ? start() : showLogin();
 
 // iPhone: vom linken Rand nach rechts wischen schließt die Detailansicht
-(() => {
-  const d = $("detail"); let x0 = null, y0 = 0, dx = 0;
+[[$("detail"), () => closeDetail()], [$("page"), () => closePage()]].forEach(([d, closeIt]) => {
+  let x0 = null, y0 = 0, dx = 0;
   d.addEventListener("touchstart", e => { const t = e.touches[0]; if (t.clientX < 28) { x0 = t.clientX; y0 = t.clientY; dx = 0; d.style.transition = "none"; } }, { passive: true });
   d.addEventListener("touchmove", e => { if (x0 === null) return; const t = e.touches[0]; dx = Math.max(0, t.clientX - x0);
     if (Math.abs(t.clientY - y0) > 60 && dx < 30) { x0 = null; d.style.transition = ""; d.style.transform = ""; return; }
     d.style.transform = `translateX(${dx}px)`; }, { passive: true });
   d.addEventListener("touchend", () => { if (x0 === null) return; x0 = null; d.style.transition = ""; d.style.transform = "";
-    if (dx > 90) closeDetail(); });
-})();
+    if (dx > 90) closeIt(); });
+});
 
 // Hinweis „Zum Home-Bildschirm“, wenn die Seite in Safari statt als App geöffnet ist
 (() => {
