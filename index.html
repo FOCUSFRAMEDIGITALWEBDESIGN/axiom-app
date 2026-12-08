@@ -414,7 +414,7 @@ function tradeChart(s, animate) {
   if (pts.length < 2) return { html: `<div class="empty">Für diesen Trade gibt es keinen Kursverlauf mehr.</div>` };
   const xEnd = (end - o) / U, pad = Math.max(xEnd, 1) * .12, x0 = Math.min(pts[0].x, -pad), x1 = Math.max(pts[pts.length - 1].x, xEnd + pad);
   const endY = s.closed_at ? (pts.filter((p) => p.x <= xEnd).pop()?.y ?? s.exitPct) : pts[pts.length - 1].y;
-  const showTp = s.tp1 < 300, ys = [...pts.map((p) => p.y), 0, s.sl, ...(showTp ? [s.tp1] : [])];
+  const showTp = s.tp1 < 300, showLock = s.lock != null && s.lock > 0, ys = [...pts.map((p) => p.y), 0, s.sl, ...(showTp ? [s.tp1] : []), ...(showLock ? [s.lock] : [])];
   let mn = Math.min(...ys), mx = Math.max(...ys); const pd = (mx - mn) * .08 || 5; mn -= pd; mx += pd;
   const X = (x) => L + (x - x0) / (x1 - x0) * (W - L - R), Y = (v) => T + (mx - v) / (mx - mn) * (H - T - B);
   const win = (s.closed_at ? s.exitPct : endY) >= 0, c = win ? "#1fbf75" : "#f0443a";
@@ -422,6 +422,7 @@ function tradeChart(s, animate) {
   g += ticks(x0, x1, 4).map((v) => `<text x="${X(v)}" y="${H - 5}" fill="#6b7485" font-size="9" text-anchor="middle">${v}${sec ? "s" : "m"}</text>`).join("");
   const hl = (v, col, t) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-opacity=".55" stroke-dasharray="4 4"/><text x="${W - R - 2}" y="${Y(v) - 4}" fill="${col}" font-size="9" font-weight="600" opacity=".9" text-anchor="end">${t}</text>`;
   if (showTp) g += hl(s.tp1, "#1fbf75", `Ziel +${s.tp1} %`);
+  if (showLock) g += hl(s.lock, "#f2a93b", `Sicherung +${s.lock} %${s.trailAct !== s.lock ? ` (ab +${s.trailAct} %)` : ""}`);
   g += hl(s.sl, "#f0443a", `Stop ${s.sl} %`);
   const d = pts.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
   const gid = "tg" + s.id;
@@ -609,7 +610,8 @@ async function refreshDetail(animate) {
     const w = s.why || {}, num = (v) => v == null ? "–" : Math.round(v).toLocaleString("de-DE");
     const bk = Object.values(w).some((v) => v != null) ? [["Marktwert", usd(w.mc)], ["Liquidität", usd(w.liq)], ["Holder", num(w.holders)], ["Top 10", w.top10 == null ? "–" : nf(w.top10, 0) + " %"], ["Käufe 5 min", num(w.b5)], ["Kurs 5 min", `<span class="${cls(w.chg5)}">${pct(w.chg5, 0)}</span>`]]
       .map(([l, v]) => `<div><div class="label">${l}</div><div class="v">${v}</div></div>`).join("") : "";
-    const plan = `${s.tp1 < 300 ? `Bei +${s.tp1} % ${s.sellFrac < 1 ? Math.round(s.sellFrac * 100) + " % verkaufen" : "alles verkaufen"}` : "Kein festes Ziel"}${s.trailing ? ", Rest mit Trailing-Stop" : ""} · Stop ${s.sl} %`;
+    const plan = [s.tp1 < 300 ? `Bei +${s.tp1} % ${s.sellFrac < 1 ? Math.round(s.sellFrac * 100) + " % verkaufen" + (s.trailing ? ", Rest mit Trailing-Stop" : "") : "alles verkaufen"}` : "Kein festes Ziel",
+      s.lock ? `ab +${s.trailAct} % mind. +${s.lock} % gesichert` : "", `Stop ${s.sl} %`].filter(Boolean).join(" · ");
     $("dBody").innerHTML = `
       <div class="card${animate ? " rv" : ""}">
         <div style="display:flex;justify-content:space-between;align-items:flex-end">
