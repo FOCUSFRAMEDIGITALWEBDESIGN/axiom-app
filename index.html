@@ -181,6 +181,14 @@
   .chips::-webkit-scrollbar { display: none; }
   .cb { flex-shrink: 0; padding: 7px 13px; border-radius: 99px; font-size: 13px; font-weight: 500; color: var(--t2); background: var(--s1); border: 1px solid var(--line2); white-space: nowrap; }
   .cb.on { background: var(--tx); color: var(--bg); border-color: var(--tx); }
+  .cb { cursor: pointer; touch-action: manipulation; }
+  .cb.off:not(.on) { opacity: .55; }
+  .sgrid { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .sgrid .cb { min-width: 52px; padding: 9px 14px; text-align: center; }
+  .sback { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; margin: 0 0 14px; border-radius: 12px; background: var(--s1); border: 1px solid var(--line2); color: var(--ac); font-size: 14px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .sback span { font-size: 20px; line-height: 1; }
+  .sback b { margin-left: auto; color: var(--tx); font-weight: 600; }
+  .li.tap { cursor: pointer; touch-action: manipulation; }
   .note { font-size: 12.5px; color: var(--t3); line-height: 1.5; margin: 4px 4px 14px; }
   .note b { color: var(--t2); font-weight: 600; }
   .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
@@ -814,10 +822,17 @@ function renderFeed() {
 // ---------- Statistik ----------
 let statsQ = { mode: "paper", days: 7, strategy: "" }, statsData = null, statsKey = "", statsAt = 0;
 function statsHead() {
-  const names = [...new Set([...((D && D.strategies) || []).map((s) => s.name), ...(statsData && statsData.mode === statsQ.mode ? statsData.strategies.map((s) => s.name) : [])])];
+  const act = new Map();
+  if (statsData && statsData.mode === statsQ.mode) for (const x of statsData.strategies) act.set(x.name, !!x.active);
+  for (const x of (D && D.strategies) || []) act.set(x.name, true);
+  const names = [...act.keys()];
   if (statsQ.strategy && !names.includes(statsQ.strategy)) names.push(statsQ.strategy);
+  names.sort((a, b) => (act.get(b) === true) - (act.get(a) === true) || a.localeCompare(b));
+  const sel = statsQ.strategy;
   return segHtml("sseg", [["paper", "Papier"], ["live", "Live (echtes Geld)"]], statsQ.mode) +
-    `<div class="chips">${[[7, "7 Tage"], [30, "30 Tage"], [0, "Alles"]].map(([v, l]) => `<button class="cb ${statsQ.days === v ? "on" : ""}" data-sd="${v}">${l}</button>`).join("")}<span style="width:1px;background:var(--line2);margin:4px 2px;flex-shrink:0"></span>${[["", "Alle Strategien"], ...names.map((x) => [x, x])].map(([v, l]) => `<button class="cb ${statsQ.strategy === v ? "on" : ""}" data-ss="${esc(v)}">${esc(l)}</button>`).join("")}</div>`;
+    `<div class="chips">${[[7, "7 Tage"], [30, "30 Tage"], [0, "Alles"]].map(([v, l]) => `<button class="cb ${statsQ.days === v ? "on" : ""}" data-sd="${v}">${l}</button>`).join("")}</div>` +
+    `<div class="sgrid">${[["", "Alle"], ...names.map((x) => [x, x])].map(([v, l]) => `<button class="cb ${sel === v ? "on" : ""} ${v && act.get(v) === false ? "off" : ""}" data-ss="${esc(v)}">${esc(l)}</button>`).join("")}</div>` +
+    (sel ? `<button class="sback" data-ss=""><span>‹</span> Alle Strategien <b>Strategie ${esc(sel)}</b></button>` : "");
 }
 function bindStatsHead() {
   bindSeg("sseg", statsQ.mode, (v) => { statsQ.mode = v; statsQ.strategy = ""; loadStats(); });
@@ -898,7 +913,7 @@ function renderStats() {
     L2 = `<div class="sect${rv()}"><span>Verkaufsgründe</span></div>
       ${rows(s.exits.map((e) => `<div class="li"><div class="main"><div class="ttl" style="font-weight:500">${esc(EXIT[e.k] || e.k)}</div><div class="sub">${e.n} Trades · ${Math.round(e.n / u.n * 100)} %</div></div><div class="end"><div class="a ${cls(e.eur)}">${eur(e.eur)}</div></div></div>`))}
       ${s.strategy ? "" : `<div class="sect${rv()}"><span>Strategien</span><span class="mut" style="font-weight:500">${s.days ? `letzte ${s.days} Tage` : "gesamt"}</span></div>
-      ${rows(s.strategies.map((x, i) => `<div class="li tap" data-strat="${esc(x.name)}"><div class="av ${x.active ? "" : ""}">${esc(x.name)}</div><div class="main"><div class="ttl">${i + 1}. Strategie ${esc(x.name)} ${x.active ? "" : `<span class="tag pause">Pause</span>`}</div><div class="sub">${x.n} Trades · ${Math.round(x.w / x.n * 100)} % Gewinner${x.rugs ? ` · ${x.rugs} Rugs` : ""}</div></div><div class="end"><div class="a ${cls(x.eur)}">${eur(x.eur)}</div><div class="b ${cls(x.avg)}">Ø ${pct(x.avg)}</div></div></div>`))}`}`;
+      ${rows(s.strategies.map((x, i) => `<div class="li tap" data-strat="${esc(x.name)}"><div class="av ${x.active ? "" : ""}">${esc(x.name)}</div><div class="main"><div class="ttl">${i + 1}. Strategie ${esc(x.name)} ${x.active ? "" : `<span class="tag pause">Pause</span>`}</div><div class="sub">${x.n} Trades · ${x.n ? Math.round(x.w / x.n * 100) : 0} % Gewinner${x.rugs ? ` · ${x.rugs} Rugs` : ""}</div></div><div class="end"><div class="a ${cls(x.eur)}">${eur(x.eur)}</div><div class="b ${cls(x.avg)}">Ø ${pct(x.avg)}</div></div></div>`))}`}`;
   }
   if (s.mode === "paper" && !s.strategy) R2 = `<div class="sect${rv()}"><span>Verlauf je Strategie</span><span class="mut" style="font-weight:500">seit Start der Strategie</span></div><div class="card${rv()}"><div class="label" style="margin-bottom:12px">Papier, ${s.eurPer} € je Trade</div><div id="eq"><div class="skel" style="height:200px"></div></div></div>`;
   if (!L2) { L2 = R2; R2 = ""; }
