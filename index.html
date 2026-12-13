@@ -1014,10 +1014,10 @@ const PAGES = {
       const x = await call("/export/info"); if (pageKey !== "export") return;
       $("pBody").innerHTML = `
         <div class="card"><div class="label">Live-Trades (echtes Geld)</div><div class="hero-num">${x.n}</div>
-          <div class="mut" style="font-size:13px;margin-top:6px">${x.first ? `${dt(x.first)} bis ${dt(x.last)} · ` : ""}Ergebnis ${solTx(x.solRes)}</div></div>
+          <div class="mut" style="font-size:13px;margin-top:6px">${x.first ? `${dt(x.first)} bis ${dt(x.last)} · ` : ""}Ergebnis ${solTx(x.solRes)}${x.eurRes ? ` · ${String(x.eurRes.toFixed(2)).replace(".", ",")} €` : ""}</div></div>
         ${x.n ? `<div class="sect"><span>Herunterladen</span></div>${[...x.years.map((y) => [y, `CSV ${y}`]), ...(x.years.length > 1 ? [[0, "Alle Jahre"]] : [])].map(([y, l], i) => `<div id="ex${y}" style="margin-bottom:10px"><button class="btn ${i ? "" : "primary"}" data-year="${y}">${l} erstellen</button></div>`).join("")}` : ""}
         <div class="sect"><span>Was drinsteht</span></div>
-        <div class="card" style="font-size:14px;color:var(--t2);line-height:1.55">Je Trade: Token, Kauf- und Verkaufszeit, Einsatz und Erlös in SOL und Euro (SOL/EUR-Stundenkurs von Kraken zum jeweiligen Zeitpunkt), Ergebnis, Netzwerk-Gebühren und die Transaktions-Signaturen zum Nachprüfen auf Solscan. Öffnet sich in Excel oder Numbers.</div>
+        <div class="card" style="font-size:14px;color:var(--t2);line-height:1.55">Fertige Aufstellung für die Steuererklärung (§ 23 EStG, Anlage SO): Zusammenfassung mit Gewinnen, Verlusten und 1.000-€-Freigrenze, je Trade Token-Menge, Kauf- und Verkaufszeit, Haltedauer, Anschaffungskosten und Erlös in SOL und Euro (Kraken-Stundenkurs, festgeschrieben), Gebühren und Solscan-Nachweis. Dazu der SOL-Tausch nach FIFO, Ein- und Auszahlungen und Erläuterungen. Öffnet sich in Excel oder Numbers.</div>
         <div class="note">Nur Live-Trades, keine Papier-Trades. Keine Steuerberatung, bitte mit deinem Steuerberater abstimmen.</div>`;
       document.querySelectorAll("[data-year]").forEach((b) => b.onclick = async () => {
         haptic(); const y = b.dataset.year; b.disabled = true; b.textContent = "Wird erstellt …";
