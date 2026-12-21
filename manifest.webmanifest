@@ -1,7 +1,7 @@
 {
-  "name": "Axiom Bot",
-  "short_name": "Axiom",
-  "description": "Status, Trades und Strategien des Axiom-Bots",
+  "name": "Vanta",
+  "short_name": "Vanta",
+  "description": "Status, Trades und Strategien des Vanta-Bots",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
