@@ -209,6 +209,79 @@
   .bk .v { font-weight: 600; font-size: 14.5px; margin-top: 3px; font-feature-settings: "tnum" 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   a.btn { color: var(--tx); } a.btn.primary { color: #fff; }
   button:disabled { opacity: .55; }
+
+  /* ===== Intro ===== */
+  #intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(120% 70% at 50% 42%, #131c33 0%, var(--bg) 62%);
+    transition: opacity .6s var(--ease), transform .8s var(--ease), filter .6s var(--ease); }
+  #intro.out { opacity: 0; transform: scale(1.08); filter: blur(8px); pointer-events: none; }
+  #intro .ib { display: flex; flex-direction: column; align-items: center; }
+  #intro .il { width: 86px; height: 86px; border-radius: 27px; background: linear-gradient(135deg, #5d8cff, #2547b8); display: grid; place-items: center; position: relative;
+    box-shadow: 0 20px 70px rgba(76,125,255,.5), inset 0 1px 0 rgba(255,255,255,.25); animation: ilIn .9s var(--ease) both; }
+  #intro .il::before { content: ""; position: absolute; inset: -46px; border-radius: 50%; background: radial-gradient(circle, rgba(76,125,255,.38), transparent 65%); z-index: -1; animation: glow 1.8s ease-in-out infinite alternate; }
+  #intro .il::after { content: ""; position: absolute; inset: -14px; border-radius: 36px; border: 1.5px solid rgba(76,125,255,.5); animation: ring 1.6s .5s var(--ease) infinite; opacity: 0; }
+  #intro .il path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: ilDraw .7s .4s var(--ease) forwards; }
+  #intro .il path + path { animation-delay: .85s; }
+  #intro .iw { margin-top: 26px; font-size: 32px; font-weight: 700; letter-spacing: -.9px; display: flex; }
+  #intro .iw span { opacity: 0; transform: translateY(16px); animation: rv .55s var(--ease) forwards; }
+  #intro .is { margin-top: 8px; font-size: 12px; color: var(--t3); letter-spacing: 3px; text-transform: uppercase; opacity: 0; animation: fi .6s 1s var(--ease) forwards; }
+  #intro .ibar { width: 120px; height: 3px; border-radius: 3px; background: var(--s2); margin-top: 28px; overflow: hidden; opacity: 0; animation: fi .4s 1.1s forwards; }
+  #intro .ibar i { display: block; height: 100%; width: 45%; background: linear-gradient(90deg, transparent, var(--ac), transparent); animation: ibar 1.1s ease-in-out infinite; }
+  @keyframes ilIn { from { opacity: 0; transform: scale(.45) rotate(-14deg); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes ilDraw { to { stroke-dashoffset: 0; } }
+  @keyframes glow { from { opacity: .45; transform: scale(.88); } to { opacity: 1; transform: scale(1.12); } }
+  @keyframes ring { 0% { opacity: .7; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.35); } }
+  @keyframes ibar { from { transform: translateX(-110%); } to { transform: translateX(240%); } }
+  @media (prefers-reduced-motion: reduce) { #intro { display: none; } }
+
+  /* ===== Übersicht: Heute-Karte, Balken, Coins, KI ===== */
+  .card, .list { transition: transform .2s var(--ease), border-color .2s; }
+  .card.tap { cursor: pointer; } .card.tap:active { transform: scale(.985); }
+  .hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #151d30 0%, var(--s1) 58%); border-color: rgba(76,125,255,.2); }
+  .hero.neg { background: linear-gradient(160deg, #2a1518 0%, var(--s1) 58%); border-color: rgba(240,68,58,.2); }
+  .hero::before { content: ""; position: absolute; width: 260px; height: 260px; top: -130px; right: -90px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(76,125,255,.22), transparent 68%); animation: drift 9s ease-in-out infinite alternate; }
+  .hero.neg::before { background: radial-gradient(circle, rgba(240,68,58,.18), transparent 68%); }
+  .hero > * { position: relative; }
+  @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-70px, 40px); } }
+  .hero .k4 { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; border-top: 1px solid var(--line); padding-top: 13px; }
+  .hero .k4 > div + div { border-left: 1px solid var(--line); padding-left: 12px; }
+  .hero .k4 .v { font-size: 15px; font-weight: 600; margin-top: 3px; font-feature-settings: "tnum" 1; }
+  .dbar { display: grid; grid-template-columns: 42px 1fr 70px; align-items: center; gap: 10px; padding: 6px 0; font-size: 13.5px; }
+  .dbar .nm { font-weight: 600; color: var(--t2); overflow: hidden; text-overflow: ellipsis; }
+  .dbar .tr { position: relative; height: 8px; background: var(--s2); border-radius: 8px; }
+  .dbar .tr i { position: absolute; top: 0; bottom: 0; border-radius: 8px; transition: width 1s var(--ease); }
+  .dbar .tr .mid { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--line2); }
+  .dbar .v { text-align: right; font-weight: 600; font-feature-settings: "tnum" 1; }
+  .dsep { text-align: center; color: var(--t3); font-size: 12px; letter-spacing: 3px; line-height: 1; padding: 2px 0; }
+  .li.coin { align-items: flex-start; }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .pill { font-size: 11.5px; font-weight: 600; padding: 3px 7px; border-radius: 7px; background: var(--s2); color: var(--t2); font-feature-settings: "tnum" 1; white-space: nowrap; }
+  .pill.pos { background: rgba(31,191,117,.12); color: var(--pos); } .pill.neg { background: rgba(240,68,58,.12); color: var(--neg); }
+  .pill.open { background: rgba(76,125,255,.14); color: #8eaeff; }
+  .tag.rug { background: rgba(240,68,58,.16); color: #ff7b72; }
+  .av.rug { background: rgba(240,68,58,.12); color: #ff7b72; }
+  .ki { position: relative; overflow: hidden; border-color: rgba(167,139,250,.24); background: linear-gradient(160deg, rgba(167,139,250,.10), var(--s1) 55%); }
+  .ki::before { content: ""; position: absolute; width: 220px; height: 220px; top: -120px; left: -60px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(167,139,250,.18), transparent 70%); animation: drift 11s ease-in-out infinite alternate-reverse; }
+  .ki > * { position: relative; }
+  .ki .kh { display: flex; align-items: center; gap: 12px; }
+  .ki .ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; background: linear-gradient(135deg, #b49cfc, #6d4fe0); box-shadow: 0 8px 24px rgba(167,139,250,.32); }
+  .ki .ic svg { animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle { 50% { transform: rotate(20deg) scale(1.1); } }
+  .tag.ai { background: rgba(167,139,250,.16); color: #c4b5fd; }
+  .locks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .lock { font-size: 12.5px; padding: 5px 9px; border-radius: 8px; background: rgba(167,139,250,.12); color: #d4c8fe; font-weight: 500; }
+  .lock.z { background: var(--s2); color: var(--t3); }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .vs > div { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+  .vs .v { font-size: 19px; font-weight: 700; margin-top: 3px; letter-spacing: -.3px; font-feature-settings: "tnum" 1; }
+  .vs .s { font-size: 12px; color: var(--t3); margin-top: 2px; }
+  .vs i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .sheet { max-height: 86vh; overflow-y: auto; overscroll-behavior: contain; }
+  .sheet .list { background: var(--bg); }
+  nav button.on svg { animation: pop .4s var(--ease); }
+  @keyframes pop { 40% { transform: translateY(-3px) scale(1.12); } }
+  .num-pop { animation: numPop .5s var(--ease); }
+  @keyframes numPop { 40% { transform: scale(1.04); } }
   /* ===== Computer / MacBook / Tablet ===== */
   .nav-brand, .dtitle, .icon-btn, #scrim { display: none; }
   .icon-btn { width: 34px; height: 34px; border-radius: 10px; place-items: center; background: var(--s1); border: 1px solid var(--line); color: var(--t2); }
@@ -560,17 +633,17 @@ function render() {
 
   if (tab === "home") {
     const isLive = d.mode === "live", eS = d.eurSol || 0;
-    const liveSol = d.liveCurve.reduce((a, p) => a + p.sol, 0), liveEur = eS ? liveSol * eS : null, liveW = d.liveCurve.filter((p) => p.sol > 0).length;
-    let acc = 0; const curve = [{ y: 0 }, ...d.liveCurve.map((p) => ({ y: (acc += p.sol) * (eS || 1) }))];
-    const w = d.wallet, stop = d.live.stop_eur, buffer = w?.eur != null && stop ? w.eur - stop : null;
-    const startEur = w?.eur != null ? w.eur - (liveEur || 0) : null;
-    const fill = buffer != null && startEur ? Math.max(0, Math.min(100, buffer / Math.max(1, startEur - stop) * 100)) : 0;
-    const pT = d.closed.filter((p) => p.mode !== "live" && isToday(p.closed_at)), pEur = pT.reduce((a, p) => a + (p.eur || 0), 0);
-    const openL = d.open.filter((p) => p.mode === "live").length;
-    const best = d.strategies[0];
-    $("tab-home").innerHTML = `<div class="cols"><div>
-      <div class="card${rv()}" style="padding-bottom:16px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><span class="label">Live-Wallet</span>${isLive ? `<span class="tag live">Echtes Geld</span>` : `<span class="tag paper">Live aus</span>`}</div>
+    const w = d.wallet, openL = d.open.filter((p) => p.mode === "live").length;
+    // --- Live-Block nur, wenn Live an ist ---
+    let liveHtml = "";
+    if (isLive) {
+      const liveSol = d.liveCurve.reduce((a, p) => a + p.sol, 0), liveEur = eS ? liveSol * eS : null, liveW = d.liveCurve.filter((p) => p.sol > 0).length;
+      let acc = 0; const curve = [{ y: 0 }, ...d.liveCurve.map((p) => ({ y: (acc += p.sol) * (eS || 1) }))];
+      const stop = d.live.stop_eur, buffer = w?.eur != null && stop ? w.eur - stop : null;
+      const startEur = w?.eur != null ? w.eur - (liveEur || 0) : null;
+      const fill = buffer != null && startEur ? Math.max(0, Math.min(100, buffer / Math.max(1, startEur - stop) * 100)) : 0;
+      liveHtml = `<div class="card hero${rv()}" style="padding-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="label">Live-Wallet</span><span class="tag live">Echtes Geld</span></div>
         <div class="hero-num" id="heroNum">${w?.eur != null ? eurP(w.eur) : "–"}</div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
           <span class="chip ${liveEur == null ? "neu" : liveEur >= 0 ? "pos" : "neg"}">${liveEur == null ? "–" : eur(liveEur)}</span>
@@ -586,55 +659,91 @@ function render() {
       ${stop ? `<div class="card${rv()}" style="padding:14px 18px">
         <div style="display:flex;justify-content:space-between;font-size:13.5px"><span class="t2">Not-Aus bei ${stop} €</span><span>${buffer != null ? `<b>${eurP(Math.max(0, buffer))}</b> <span class="mut">Puffer</span>` : "–"}</span></div>
         <div class="meter"><i style="width:${anim ? 0 : fill}%;background:${fill < 25 ? "var(--neg)" : fill < 50 ? "var(--warn)" : "var(--pos)"}" data-w="${fill}"></i></div></div>` : ""}
-
-      <div class="sect${rv()}"><span>Offene Positionen</span><span class="mut" style="font-weight:500">${openL} live · ${d.open.length - openL} Papier</span></div>
-      ${rows(openAll.slice(0, 5).map(openItem), "Gerade keine offene Position")}
-      ${openAll.length > 5 ? `<button class="btn" id="allOpen" style="margin:-2px 0 12px">Alle ${openAll.length} offenen anzeigen</button>` : ""}
-      </div><div>
-      <div class="sect${rv()}"><span>Live-Strategien</span><span class="mut" style="font-weight:500">seit ${dt(d.live.since)}</span></div>
-      ${rows(d.strategies.filter((s) => s.live).map((s) => `<div class="li${rv()}"><div class="av live">${esc(s.name)}</div><div class="main"><div class="ttl">Strategie ${esc(s.name)}</div><div class="sub">${esc(s.desc)}</div></div><div class="end"><div class="a ${cls(s.eur)}">${eur(s.eur)}</div><div class="b mut">Papier-Test</div></div></div>`), isLive ? "Keine Live-Strategie" : "Live ist aus")}
-
-      <div class="sect${rv()}"><span>Papier heute</span></div>
-      <div class="card${rv()}" style="display:flex;justify-content:space-between;align-items:flex-end">
-        <div><div class="label">Ergebnis</div><div class="num-lg ${cls(pEur)}" style="margin-top:4px" id="paperNum">${eur(pEur)}</div></div>
-        <div style="text-align:right"><div class="label">Trades</div><div class="num-lg" style="margin-top:4px">${pT.length}<span class="mut" style="font-size:14px;font-weight:500"> · ${pT.filter((p) => p.pct > 0).length} ✓</span></div></div>
+      ${rows(d.strategies.filter((s) => s.live).map((s) => `<div class="li${rv()}"><div class="av live">${esc(s.name)}</div><div class="main"><div class="ttl">Strategie ${esc(s.name)}</div><div class="sub">${esc(s.desc)}</div></div><div class="end"><div class="a ${cls(s.eur)}">${eur(s.eur)}</div><div class="b mut">Papier-Test</div></div></div>`), "Keine Live-Strategie")}`;
+    }
+    // --- Papier heute ---
+    const pT = d.closed.filter((p) => p.mode !== "live" && isToday(p.closed_at)).sort((a, b) => toD(a.closed_at) - toD(b.closed_at));
+    const pEur = pT.reduce((a, p) => a + (p.eur || 0), 0), pW = pT.filter((p) => p.pct > 0).length, pR = pT.filter((p) => p.pct <= -90).length;
+    let acc2 = 0; const dayCurve = [{ y: 0 }, ...pT.map((p) => ({ y: (acc2 += p.eur || 0) }))];
+    const byS = new Map(); pT.forEach((p) => { const k = p.strategy || "?"; const o = byS.get(k) || { k, n: 0, eur: 0 }; o.n++; o.eur += p.eur || 0; byS.set(k, o); });
+    const sl = [...byS.values()].sort((a, b) => b.eur - a.eur);
+    const topS = sl.length > 8 ? [...sl.slice(0, 5), null, ...sl.slice(-2)] : sl;
+    const mxAbs = Math.max(0.01, ...sl.map((x) => Math.abs(x.eur))), hasNeg = sl.some((x) => x.eur < 0);
+    const bar = (x) => { if (!x) return `<div class="dsep">· · ·</div>`; const wd = Math.abs(x.eur) / mxAbs * (hasNeg ? 50 : 100), ps = x.eur >= 0;
+      return `<div class="dbar"><span class="nm">${esc(x.k)}</span><div class="tr">${hasNeg ? `<span class="mid"></span>` : ""}<i style="${hasNeg ? (ps ? "left:50%" : "right:50%") : "left:0"};width:${anim ? 0 : wd}%;background:${ps ? "var(--pos)" : "var(--neg)"}" data-w="${wd}"></i></div><span class="v ${cls(x.eur)}">${eur(x.eur)}</span></div>`; };
+    const coinsT = coinGroups(d.closed.filter((p) => isToday(p.closed_at))).sort((a, b) => Math.abs(b.eur) - Math.abs(a.eur)).slice(0, 4);
+    const openAllH = [...d.open].sort((a, b) => (b.mode === "live") - (a.mode === "live"));
+    $("tab-home").innerHTML = `<div class="cols"><div>
+      ${liveHtml}
+      <div class="card hero tap${pEur < 0 ? " neg" : ""}${rv()}" id="todayCard">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="label">Heute · Papier mit ${d.paperEur} € je Trade</span>${isLive ? "" : `<span class="tag paper">Live aus</span>`}</div>
+        <div class="hero-num ${cls(pEur)}" id="paperNum">${eur(pEur)}</div>
+        ${area(dayCurve, 340, 78, anim)}
+        <div class="k4">
+          <div><div class="label">Trades</div><div class="v">${pT.length}</div></div>
+          <div><div class="label">Gewinner</div><div class="v">${pT.length ? Math.round(pW / pT.length * 100) : 0} %</div></div>
+          <div><div class="label">Rugs</div><div class="v ${pR ? "neg" : ""}">${pR}</div></div>
+          <div><div class="label">Offen</div><div class="v">${d.open.length}</div></div>
+        </div>
       </div>
-      ${best ? `<div class="list${rv()}"><div class="li"><div class="av">${esc(best.name)}</div><div class="main"><div class="ttl">Beste Strategie</div><div class="sub">${best.n} Trades · ${best.n ? Math.round(best.wins / best.n * 100) : 0} % Gewinner</div></div><div class="end"><div class="a ${cls(best.eur)}">${eur(best.eur)}</div></div></div></div>` : ""}
-
+      ${sl.length ? `<div class="sect${rv()}"><span>Strategien heute</span><span class="mut" style="font-weight:500">${sl.filter((x) => x.eur > 0).length} im Plus · ${sl.filter((x) => x.eur < 0).length} im Minus</span></div>
+      <div class="card${rv()}" style="padding:12px 16px">${topS.map(bar).join("")}</div>` : ""}
+      ${kiCard(d.ki, anim, rv())}
+      </div><div>
+      ${coinsT.length ? `<div class="sect${rv()}"><span>Coins heute</span><button class="mut" id="allCoins" style="font-weight:600;color:var(--ac);font-size:13px">Alle ›</button></div>
+      ${rows(coinsT.map((c) => coinRow(c, rv())), "")}` : ""}
+      <div class="sect${rv()}"><span>Offene Positionen</span><span class="mut" style="font-weight:500">${openL ? openL + " live · " : ""}${d.open.length - openL} Papier</span></div>
+      ${rows(openAllH.slice(0, 5).map(openItem), "Gerade keine offene Position")}
+      ${openAllH.length > 5 ? `<button class="btn" id="allOpen" style="margin:-2px 0 12px">Alle ${openAllH.length} offenen anzeigen</button>` : ""}
+      ${isLive ? "" : `<div class="list${rv()}"><div class="li"><div class="av" style="font-size:16px">◎</div><div class="main"><div class="ttl">Live-Handel aus</div><div class="sub">Wallet ${w?.bal != null ? nf(w.bal, 4) + " SOL" : "–"}${w?.eur != null ? " · ≈ " + eurP(w.eur) : ""}</div></div><div class="end"><span class="tag paper">Nur Papier</span></div></div></div>`}
       <div class="sect${rv()}"><span>Steuerung</span></div>
       <div class="card${rv()}">
         <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
           <div class="av" style="background:${d.paused ? "rgba(242,169,59,.12)" : "rgba(31,191,117,.12)"};color:${d.paused ? "var(--warn)" : "var(--pos)"}">${d.paused ? "II" : "▶"}</div>
-          <div><div style="font-weight:600">${d.paused ? "Käufe pausiert" : "Bot kauft"}</div><div class="mut" style="font-size:13px">${d.paused ? "Offene Positionen werden weiter verkauft." : `Letzter Lauf ${d.lastRun ? ago(d.lastRun) : "–"}`}</div></div>
+          <div><div style="font-weight:600">${d.paused ? "Käufe pausiert" : "Bot kauft"}</div><div class="mut" style="font-size:13px">${d.paused ? "Offene Positionen werden weiter verkauft." : `Letzter Lauf ${d.lastRun ? ago(d.lastRun) : "–"} · ${d.strategies.length} Strategien aktiv`}</div></div>
         </div>
         ${d.paused ? `<button class="btn primary" id="resumeBtn">Käufe fortsetzen</button>` : `<button class="btn danger" id="pauseBtn">Käufe pausieren</button>`}
       </div>
       ${d.logs.length ? `<div class="sect${rv()}"><span>Hinweise · 24 h</span></div>${rows(d.logs.slice(0, 5).map((l) => `<div class="li"><div class="av" style="color:${l.level === "error" ? "var(--neg)" : "var(--warn)"}">!</div><div class="main"><div class="ttl" style="font-weight:500;white-space:normal">${esc(l.msg)}</div><div class="sub">${when(l.at)}</div></div></div>`), "")}` : ""}
       </div></div>`;
     const hn = $("heroNum"); if (w?.eur != null && hn) { hn.dataset.v = shown.wallet ?? (anim ? 0 : w.eur); countUp(hn, w.eur, eurP); shown.wallet = w.eur; }
-    if (anim) setTimeout(() => document.querySelectorAll(".meter i").forEach((i) => i.style.width = i.dataset.w + "%"), 200);
+    const pn = $("paperNum"); if (pn) { pn.dataset.v = shown.paper ?? (anim ? 0 : pEur); if (shown.paper != null && Math.abs(shown.paper - pEur) > 0.005) { pn.classList.remove("num-pop"); void pn.offsetWidth; pn.classList.add("num-pop"); } countUp(pn, pEur, eur); shown.paper = pEur; }
+    if (anim) setTimeout(() => document.querySelectorAll("#tab-home [data-w]").forEach((i) => i.style.width = i.dataset.w + "%"), 250);
     if ($("pauseBtn")) $("pauseBtn").onclick = async () => { if (await ask("Käufe pausieren?", "Der Bot kauft nichts Neues mehr. Offene Positionen verkauft er weiter mit Stop-Loss und Take-Profit.", "Pausieren", true)) act({ type: "pause" }); };
     if ($("resumeBtn")) $("resumeBtn").onclick = async () => { if (await ask("Käufe fortsetzen?", isLive ? `Die Live-Strategien ${d.live.strategies.join(" + ")} kaufen dann wieder mit echtem Geld.` : "Der Bot kauft wieder im Papier.", "Fortsetzen")) act({ type: "resume" }); };
     if ($("allOpen")) $("allOpen").onclick = () => { haptic(); tradeFilter = "open"; firstPaint.trades = false; goTab("trades"); };
+    if ($("allCoins")) $("allCoins").onclick = () => { haptic(); tradeFilter = "coins"; firstPaint.trades = false; goTab("trades"); };
+    if ($("todayCard")) $("todayCard").onclick = () => { haptic(); tradeFilter = "paper"; firstPaint.trades = false; goTab("trades"); };
+    if ($("kiCard")) $("kiCard").onclick = () => { haptic(); openKi(); };
   }
 
   if (tab === "trades" && tradeFilter === "open") {
     const L = openAll.filter((p) => p.mode === "live"), P = openAll.filter((p) => p.mode !== "live");
     $("tab-trades").innerHTML = `
-      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
+      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="coins">Coins</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
       <div class="cols"><div><div class="sect${rv()}" style="margin-top:14px"><span>Live</span><span class="mut" style="font-weight:500">${L.length} / ${d.live.max_open || "∞"}${sumEur(L)}</span></div>${rows(L.map(openItem), "Keine offene Live-Position")}</div>
       <div><div class="sect${rv()}"><span>Papier</span><span class="mut" style="font-weight:500">${P.length}${sumEur(P)}</span></div>${rows(P.map(openItem), "Keine offene Papier-Position")}</div></div>
       <div class="note">Prozent = Kursänderung seit dem Kauf. Euro = was nach allen Gebühren (Kauf, Verkauf, Slippage) übrig bliebe, wenn jetzt verkauft wird. Papier gerechnet mit ${d.paperEur} € Einsatz.</div>`;
+  } else if (tab === "trades" && tradeFilter === "coins") {
+    const cs = coinGroups(d.closed), sum = cs.reduce((a, c) => a + c.eur, 0), rugC = cs.filter((c) => c.rug).length;
+    $("tab-trades").innerHTML = `
+      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="coins">Coins</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
+      <div class="card${rv()}" style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div><div class="label">Coins · letzte 48 Stunden</div><div class="num-lg ${cls(sum)}" style="margin-top:4px">${eur(sum)}</div></div>
+        <div style="text-align:right"><div class="label">Coins</div><div class="num-lg" style="margin-top:4px">${cs.length}<span class="mut" style="font-size:14px;font-weight:500"> · ${rugC} Rug${rugC === 1 ? "" : "s"}</span></div></div>
+      </div>
+      ${rows(cs.slice(0, 60).map((c) => coinRow(c, n < 14 ? rv() : "")), "Keine Coins")}
+      <div class="note">Ein Coin, alle Strategien: So siehst du, welche Strategie beim selben Coin besser ausgestiegen ist. Tippen zeigt alle Trades.</div>`;
   } else if (tab === "trades") {
     const list = d.closed.filter((p) => tradeFilter === "all" || (tradeFilter === "live" ? p.mode === "live" : p.mode !== "live"));
     const sum = list.reduce((a, p) => a + (p.eur || 0), 0), wins = list.filter((p) => p.pct > 0).length;
     $("tab-trades").innerHTML = `
-      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
+      <div class="seg" id="seg"><div class="knob" id="knob"></div><button data-f="open">Offen</button><button data-f="all">Alle</button><button data-f="coins">Coins</button><button data-f="live">Live</button><button data-f="paper">Papier</button></div>
       <div class="card${rv()}" style="display:flex;justify-content:space-between;align-items:flex-end">
         <div><div class="label">Letzte 48 Stunden</div><div class="num-lg ${cls(sum)}" style="margin-top:4px">${eur(sum)}</div></div>
         <div style="text-align:right"><div class="label">Trades</div><div class="num-lg" style="margin-top:4px">${list.length}<span class="mut" style="font-size:14px;font-weight:500"> · ${list.length ? Math.round(wins / list.length * 100) : 0} %</span></div></div>
       </div>
-      ${rows(list.slice(0, 80).map((p) => `<div class="li tap${n < 14 ? rv() : ""}" data-open="${p.id}">${av(p)}<div class="main"><div class="ttl">${esc(p.name)} ${tag(p.mode)}</div><div class="sub">${esc(p.strategy || "")} · ${when(p.closed_at)} · ${esc(EXIT[p.exit] || p.exit || "")}</div></div>
+      ${rows(list.slice(0, 80).map((p) => `<div class="li tap${n < 14 ? rv() : ""}" data-open="${p.id}">${av(p)}<div class="main"><div class="ttl">${esc(p.name)} ${tag(p.mode)}${p.pct <= -90 ? ` <span class="tag rug">Rug</span>` : ""}</div><div class="sub">${esc(p.strategy || "")} · ${when(p.closed_at)} · ${esc(EXIT[p.exit] || p.exit || "")}</div></div>
         <div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b ${cls(p.eur)}">${eur(p.eur)}</div></div></div>`), "Keine Trades")}`;
   }
   if (tab === "trades") {
@@ -646,6 +755,105 @@ function render() {
   }
 
   document.querySelectorAll("[data-open]").forEach((el) => el.onclick = () => { haptic(); openDetail(Number(el.dataset.open)); });
+  document.querySelectorAll("#app [data-coin]").forEach((el) => el.onclick = () => { haptic(); openCoin(el.dataset.coin); });
+}
+
+// ---------- Coins: ein Coin, alle Strategien ----------
+const pS = (x) => x == null ? "–" : `${x >= 0 ? "+" : "−"}${Math.round(Math.abs(x))} %`;
+function coinGroups(list) {
+  const m = new Map();
+  for (const p of list) {
+    const c = m.get(p.mint) || { mint: p.mint, name: p.name, trades: [], eur: 0, first: p.opened_at, last: p.closed_at, rug: false, live: false };
+    c.trades.push(p); c.eur += p.eur || 0; c.rug = c.rug || p.pct <= -90; c.live = c.live || p.mode === "live";
+    if (toD(p.opened_at) < toD(c.first)) c.first = p.opened_at; if (toD(p.closed_at) > toD(c.last)) c.last = p.closed_at;
+    m.set(p.mint, c);
+  }
+  return [...m.values()].sort((a, b) => toD(b.last) - toD(a.last));
+}
+function coinRow(c, rvc = "") {
+  const ss = new Set(c.trades.map((p) => p.strategy)).size;
+  const tr = [...c.trades].sort((a, b) => b.pct - a.pct);
+  return `<div class="li tap coin${rvc}" data-coin="${esc(c.mint)}"><div class="av ${c.rug ? "rug" : c.live ? "live" : ""}">${esc(String(c.name || "?").replace(/^\$/, "").slice(0, 2).toUpperCase())}</div>
+    <div class="main"><div class="ttl">${esc(c.name)}${c.rug ? ` <span class="tag rug">Rug</span>` : ""}${c.live ? ` <span class="tag live">Live</span>` : ""}</div>
+    <div class="sub">${when(c.first)} · ${c.trades.length} Trade${c.trades.length === 1 ? "" : "s"} · ${ss} Strategie${ss === 1 ? "" : "n"}</div>
+    <div class="pills">${tr.slice(0, 9).map((p) => `<span class="pill ${p.pct > 0.5 ? "pos" : p.pct < -0.5 ? "neg" : ""}">${esc(p.strategy || "?")} ${pS(p.pct)}</span>`).join("")}${tr.length > 9 ? `<span class="pill">+${tr.length - 9}</span>` : ""}</div></div>
+    <div class="end"><div class="a ${cls(c.eur)}">${eur(c.eur)}</div><div class="b mut">gesamt</div></div></div>`;
+}
+function openCoin(mint) {
+  const d = D; if (!d) return;
+  const cl = d.closed.filter((p) => p.mint === mint).sort((a, b) => b.pct - a.pct), op = d.open.filter((p) => p.mint === mint);
+  const p0 = cl[0] || op[0]; if (!p0) return;
+  const sum = cl.reduce((a, p) => a + (p.eur || 0), 0), wins = cl.filter((p) => p.pct > 0).length;
+  const best = cl[0], worst = cl[cl.length - 1];
+  openSheet(`<div style="display:flex;align-items:center;gap:12px">
+      <div class="av ${cl.some((p) => p.pct <= -90) ? "rug" : ""}" style="width:46px;height:46px;border-radius:14px;font-size:16px">${esc(String(p0.name || "?").replace(/^\$/, "").slice(0, 2).toUpperCase())}</div>
+      <div style="flex:1;min-width:0"><div style="font-size:19px;font-weight:700;letter-spacing:-.3px">${esc(p0.name)}</div><div class="addr" style="font-size:11.5px">${esc(mint.slice(0, 6))}…${esc(mint.slice(-6))}</div></div>
+      <div style="text-align:right"><div class="num-lg ${cls(sum)}">${eur(sum)}</div><div class="mut" style="font-size:12px">${cl.length} Trade${cl.length === 1 ? "" : "s"} · ${wins} ✓</div></div></div>
+    ${cl.length > 1 ? `<div class="vs"><div><div class="label">Beste</div><div class="v pos">${pS(best.pct)}</div><div class="s">${esc(best.strategy)} · ${esc(EXIT[best.exit] || best.exit || "")}</div></div>
+      <div><div class="label">Schlechteste</div><div class="v ${cls(worst.pct)}">${pS(worst.pct)}</div><div class="s">${esc(worst.strategy)} · ${esc(EXIT[worst.exit] || worst.exit || "")}</div></div></div>` : ""}
+    <div class="sect" style="margin-top:18px"><span>Alle Strategien</span><span class="mut" style="font-weight:500">tippen für Chart</span></div>
+    <div class="list">${[...op.map((p) => `<div class="li tap" data-open="${p.id}"><div class="av live">${esc(p.strategy || "?")}</div><div class="main"><div class="ttl">${esc(p.strategy)} <span class="tag live">offen</span></div><div class="sub">gekauft ${when(p.opened_at)}</div></div><div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b ${cls(p.eur)}">${eur(p.eur)}</div></div></div>`),
+      ...cl.map((p) => `<div class="li tap" data-open="${p.id}"><div class="av ${p.pct <= -90 ? "rug" : ""}">${esc(p.strategy || "?")}</div><div class="main"><div class="ttl">${esc(p.strategy)}${p.pct <= -90 ? ` <span class="tag rug">Rug</span>` : ""}</div><div class="sub">${tm(p.opened_at)} → ${tm(p.closed_at)} · ${dur(p.opened_at, p.closed_at)} · ${esc(EXIT[p.exit] || p.exit || "")}</div></div><div class="end"><div class="a ${cls(p.pct)}">${pct(p.pct)}</div><div class="b ${cls(p.eur)}">${eur(p.eur)}</div></div></div>`)].join("")}</div>
+    <button class="btn" id="coinClose" style="margin-top:4px">Schließen</button>`);
+  $("sheetBody").querySelectorAll("[data-open]").forEach((el) => el.onclick = () => { haptic(); closeSheet(); setTimeout(() => openDetail(Number(el.dataset.open)), 120); });
+  $("coinClose").onclick = closeSheet;
+}
+
+// ---------- KI-Karte ----------
+const kiLocks = (f) => [f.bots_trades_max != null && `≤ ${f.bots_trades_max} Trades / 5 min`, f.same_bal_min != null && `≥ ${f.same_bal_min} gleich große Holder`,
+  f.wash != null && `Volumen-Bot-Sperre`, f.mc_max != null && f.mc_max < 100000 && `MC bis ${Math.round(f.mc_max / 1000)}k`, f.top10_max != null && f.top10_max < 15 && `Top-10 bis ${f.top10_max} %`].filter(Boolean);
+const kiDec = { neu: "neu eingestellt", bleibt: "geprüft, bleibt so", wechsel: "neu angepasst" };
+function kiNext() { const h = Number(new Date().toLocaleString("de-DE", { hour: "2-digit", hour12: false, ...TZ })), mi = Number(new Date().toLocaleString("de-DE", { minute: "2-digit", ...TZ })); return h * 60 + mi < 6 * 60 + 12 ? "heute 06:12" : "morgen 06:12"; }
+function lines2(series, t0, W, H, animate) {
+  const t1 = Date.now(), T0 = toD(t0).getTime(), X = (t) => Math.max(0, Math.min(W, (toD(t).getTime() - T0) / Math.max(1, t1 - T0) * W));
+  const ys = [0, ...series.flatMap((s) => s.pts.map((p) => p.y))], mn = Math.min(...ys), mx = Math.max(...ys), rg = mx - mn || 1, Y = (v) => 5 + (mx - v) / rg * (H - 10);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px;display:block;margin-top:14px" preserveAspectRatio="none">
+    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/>
+    ${series.map((s) => { let d = `M0,${Y(0).toFixed(1)}`; s.pts.forEach((p) => { d += `H${X(p.t).toFixed(1)}V${Y(p.y).toFixed(1)}`; }); d += `H${W}`;
+      return `<path class="${animate ? "draw" : ""}" style="--len:${pathLen(d)}" d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="${s.o || 1}"/>`; }).join("")}</svg>`;
+}
+function kiCard(k, animate, rvc = "") {
+  if (!k) return "";
+  const st = k.status, locks = kiLocks(k.f), K = k.ki, Z = k.z;
+  return `<div class="sect${rvc}"><span>KI-Strategie</span><span class="mut" style="font-weight:500">optimiert jeden Morgen</span></div>
+  <div class="card ki tap${rvc}" id="kiCard">
+    <div class="kh"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".7"/></svg></div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600;display:flex;align-items:center;gap:7px">KI ${k.paused ? `<span class="tag pause">Pause</span>` : `<span class="tag ai">Selbst-optimierend</span>`}</div>
+      <div class="mut" style="font-size:12.5px;margin-top:2px">${st ? `${when(st.at)} ${kiDec[st.decision] || ""}` : "noch nicht optimiert"} · nächste ${kiNext()}</div></div></div>
+    <div class="locks"><span class="lock z">Basis: Z</span>${locks.map((l) => `<span class="lock">${esc(l)}</span>`).join("")}</div>
+    <div class="vs">
+      <div><div class="label"><i style="background:#a78bfa"></i>KI seit Start</div><div class="v ${cls(K.eur)}">${eur(K.eur)}</div><div class="s">${K.n} Trade${K.n === 1 ? "" : "s"} · ${K.rugs} Rug${K.rugs === 1 ? "" : "s"}</div></div>
+      <div><div class="label"><i style="background:#6b7485"></i>Z im selben Zeitraum</div><div class="v ${cls(Z.eur)}">${eur(Z.eur)}</div><div class="s">${Z.n} Trade${Z.n === 1 ? "" : "s"} · ${Z.rugs} Rug${Z.rugs === 1 ? "" : "s"}</div></div>
+    </div>
+    ${K.n + Z.n ? lines2([{ c: "#6b7485", pts: Z.curve, w: 1.6, o: .8 }, { c: "#a78bfa", pts: K.curve, w: 2.2 }], k.since, 340, 64, animate) : ""}
+  </div>`;
+}
+function openKi() {
+  const k = D?.ki; if (!k) return; const st = k.status;
+  const hist = (st?.hist || []).slice().reverse();
+  openSheet(`<div style="font-size:19px;font-weight:700;letter-spacing:-.3px">So funktioniert KI</div>
+    <div class="t2" style="font-size:14px;margin:8px 0 14px;line-height:1.5">KI kauft dieselben Coins wie Z und steigt genauso aus. Zusätzlich hat sie Sperren gegen Rugs. Jeden Morgen um 06:12 rechne ich alle 432 Kombinationen an allen Z-Trades durch (gesamt, letzte 3 Tage, schlechtere Hälfte) und stelle die beste ein. Gewechselt wird nur, wenn eine neue klar besser ist.</div>
+    ${st?.bt ? `<div class="vs" style="margin-top:0"><div><div class="label">Rückblick mit diesen Sperren</div><div class="v ${cls(st.bt.eur)}">${eur(st.bt.eur)}</div><div class="s">${st.bt.n} Trades · ${st.bt.rugs} Rugs</div></div>
+      <div><div class="label">Z ohne Sperren</div><div class="v ${cls(st.bt_z.eur)}">${eur(st.bt_z.eur)}</div><div class="s">${st.bt_z.n} Trades · ${st.bt_z.rugs} Rugs</div></div></div>` : ""}
+    <div class="sect" style="margin-top:18px"><span>Verlauf der Anpassungen</span></div>
+    <div class="list">${hist.length ? hist.map((h) => `<div class="li"><div class="av" style="background:rgba(167,139,250,.12);color:#c4b5fd">${h.decision === "bleibt" ? "=" : "✦"}</div><div class="main"><div class="ttl">${dt(h.at + (String(h.at).endsWith("Z") ? "" : "Z"))}</div><div class="sub" style="white-space:normal">${esc(kiDec[h.decision] || h.decision)}: ${esc(kiLocks({ ...h.c, wash: h.c.wash }).join(" · ") || "keine Sperren")}</div></div></div>`).join("") : `<div class="empty">Noch kein Verlauf</div>`}</div>
+    <div class="note">Rückblick heißt: an vergangenen Trades nachgerechnet. Ob es live hält, zeigt der Vergleich mit Z auf der Karte.</div>
+    <button class="btn" id="kiClose">Schließen</button>`);
+  $("kiClose").onclick = closeSheet;
+}
+
+// ---------- Intro beim Öffnen ----------
+function intro() {
+  if (sessionStorage.getItem("axiom_intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  sessionStorage.setItem("axiom_intro", "1");
+  const el = document.createElement("div"); el.id = "intro";
+  el.innerHTML = `<div class="ib"><div class="il"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+    <div class="iw">${"Axiom".split("").map((c, i) => `<span style="animation-delay:${450 + i * 70}ms">${c}</span>`).join("")}</div><div class="is">Trading-Bot</div><div class="ibar"><i></i></div></div>`;
+  document.body.appendChild(el);
+  const t0 = Date.now(); let gone = false;
+  const done = () => { if (gone) return; gone = true; el.classList.add("out"); if (token && D && (tab === "home" || tab === "trades")) { firstPaint = {}; shown = {}; render(); } setTimeout(() => el.remove(), 800); };
+  const wait = () => { if (gone) return; if ((D || !token) && Date.now() - t0 > 1600) done(); else if (Date.now() - t0 > 3500) done(); else setTimeout(wait, 100); };
+  setTimeout(wait, 1600); el.onclick = done;
 }
 
 let eqCache = null, eqAt = 0;
@@ -1224,6 +1432,7 @@ window.axiomBack = () => {
   if (tab !== "home") { document.querySelector('nav button[data-tab="home"]').click(); return true; }
   return false;
 };
+intro();
 token ? start() : showLogin();
 
 // iPhone: vom linken Rand nach rechts wischen schließt die Detailansicht
