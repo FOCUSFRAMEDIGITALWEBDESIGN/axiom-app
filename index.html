@@ -201,6 +201,9 @@
   .sw.on { background: var(--pos); } .sw.on::after { transform: translateX(20px); }
   .inp { width: 100%; font: 500 16px Inter, system-ui, sans-serif; padding: 14px 16px; border-radius: 13px; border: 1px solid var(--line2); background: var(--bg); color: var(--tx); margin: 16px 0 12px; outline: none; }
   .inp:focus { border-color: var(--ac); }
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--ac) var(--p, 0%), var(--s3) var(--p, 0%)); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); cursor: pointer; }
+  input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; }
   .or { display: flex; align-items: center; gap: 12px; color: var(--t3); font-size: 12.5px; margin-top: 22px; }
   .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
   .bk { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -996,6 +999,8 @@ const WDN = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const sv = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC = {
   buy: sv('<path d="M7 17L17 7M9 7h8v8"/>'), up: sv('<path d="M5 12l5 5L20 7"/>'), down: sv('<path d="M7 7l10 10M17 9v8H9"/>'),
+  calc: sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/>'), cmp: sv('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
+  rug: sv('<path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/>'), search: sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
   shield: sv('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'), x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
   clock: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), wallet: sv('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>'),
   pulse: sv('<path d="M22 12h-4l-3 8-6-16-3 8H2"/>'), file: sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>'),
@@ -1190,7 +1195,11 @@ function renderMore() {
     ["export", IC.file, "Steuer-Export", "Live-Trades als CSV mit Euro-Werten"],
     ["security", IC.face, IS_APK ? "Fingerabdruck & Gesicht" : "Face ID & Fingerabdruck", IS_APK ? "App mit Fingerabdruck oder Gesicht sperren" : "Ohne Code anmelden, auch für mehrere Personen"],
   ];
-  $("tab-more").innerHTML = `<div class="sect${anim ? " rv" : ""}"><span>Mehr</span></div>` +
+  const tools = [["calc", IC.calc, "Einsatz-Rechner", "Was wäre mit 10, 30 oder 50 € pro Trade?"], ["compare", IC.cmp, "Strategie-Vergleich", "Bis zu 3 Strategien nebeneinander"],
+    ["rugs", IC.rug, "Rug-Report", "Alle Rugs, wann sie kamen und wen sie trafen"], ["search", IC.search, "Coin-Suche", "Jeden Coin finden, den der Bot gehandelt hat"]];
+  $("tab-more").innerHTML = `<div class="sect${anim ? " rv" : ""}"><span>Werkzeuge</span></div>` +
+    rows(tools.map(([k, ic, t, s]) => `<div class="li tap${anim ? " rv" : ""}" data-page="${k}"><div class="fi">${ic}</div><div class="main"><div class="ttl">${t}</div><div class="sub">${s}</div></div><div class="end mut" style="font-size:20px">›</div></div>`)) +
+    `<div class="sect${anim ? " rv" : ""}"><span>Mehr</span></div>` +
     rows(items.map(([k, ic, t, s]) => `<div class="li tap${anim ? " rv" : ""}" data-page="${k}"><div class="fi ${k === "system" && sysOk != null ? (sysOk ? "win" : "loss") : ""}">${ic}</div><div class="main"><div class="ttl">${t}</div><div class="sub">${s}</div></div><div class="end mut" style="font-size:20px">›</div></div>`)) +
     `<button class="btn" id="logoutBtn" style="margin-top:8px">Abmelden</button><div class="note" style="text-align:center;margin-top:18px">Vanta · ${IS_APK ? "Android-App" : "Web-App"}${localStorage.getItem("axiom_pk_name") ? " · " + esc(localStorage.getItem("axiom_pk_name")) : ""}</div>`;
   document.querySelectorAll("[data-page]").forEach((el) => el.onclick = () => { haptic(); openPage(el.dataset.page); });
@@ -1313,6 +1322,128 @@ const PAGES = {
     });
   },
 };
+
+// ---------- Werkzeuge (22.12.): Rechner, Vergleich, Rug-Report, Coin-Suche, Regel-Steckbrief ----------
+const usdK = (v) => v >= 1e6 ? `${nf(v / 1e6, 1)} Mio. $` : v >= 1e3 ? `${nf(v / 1e3, 0)}k $` : `${nf(v, 0)} $`;
+const FL = {
+  entry: ["Einstieg", (v) => v === "bo" ? "Ausbruch nach Pause" : String(v)], momentum: ["Momentum-Modus", (v) => String(v)],
+  mc_min: ["Market Cap mindestens", usdK], mc_max: ["Market Cap höchstens", usdK], liq_min: ["Liquidität mindestens", usdK], vol_min: ["Volumen mindestens", usdK],
+  min_age_min: ["Alter mindestens", (v) => v + " min"], max_age_min: ["Alter höchstens", (v) => v + " min"],
+  top10_max: ["Top-10-Holder höchstens", (v) => v + " %"], top10_min: ["Top-10-Holder mindestens", (v) => v + " %"], holders_min: ["Holder mindestens", (v) => nf(v, 0)],
+  min_buy_ratio: ["Kaufdruck mindestens", (v) => nf(v, 2) + " × so viele Käufe wie Verkäufe"], max_buy_ratio: ["Kaufdruck höchstens", (v) => nf(v, 2)],
+  min_b5: ["Käufe in 5 min mindestens", (v) => nf(v, 0)], max_drop_m5: ["Kurs in 5 min höchstens gefallen", (v) => v + " %"], max_rise_m5: ["Kurs in 5 min höchstens gestiegen", (v) => v + " %"],
+  same_bal_min: ["Gleich große Holder mindestens", (v) => nf(v, 0)], same_bal_max: ["Gleich große Holder höchstens", (v) => nf(v, 0)],
+  mc_per_holder_max: ["Market Cap je Holder höchstens", usdK], cluster_max: ["Verbundene Wallets höchstens", (v) => nf(v, 0)], clustered_max: ["Anteil verbundener Wallets höchstens", (v) => v + " %"],
+  bots_trades_max: ["Bot-Trades in 5 min höchstens", (v) => nf(v, 0)], wash_imb_min: ["Wash-Trading-Sperre", (v) => "ab Unwucht " + nf(v, 2)],
+  name_once: ["Jeden Namen nur einmal kaufen", () => "an"], fx_veto: ["Sperre für bekannte Dump-Wallets", () => "an"], loose: ["Lockere Vorprüfung", () => "an"],
+  mom_buyers_min: ["Neue Käufer mindestens", (v) => nf(v, 0)], bo_watch_min: ["Beobachten vor Ausbruch", (v) => v + " min"],
+};
+function rulesHtml(s) {
+  const f = s.f || {}, known = Object.keys(f).filter((k) => FL[k] && !(k === "max_drop_m5" && f[k] <= -100) && !(k === "top10_max" && f[k] >= 100)), rest = Object.keys(f).length - known.length;
+  if (!known.length) return "";
+  return `<div class="sect"><span>Regeln</span><span class="mut" style="font-weight:500">wann ${esc(s.name)} kauft</span></div>
+    <div class="list">${known.map((k) => `<div class="li"><div class="main"><div class="ttl" style="font-weight:500">${FL[k][0]}</div></div><div class="end"><div class="a" style="font-size:13.5px;font-weight:600">${esc(String(FL[k][1](f[k])))}</div></div></div>`).join("")}</div>
+    ${rest ? `<div class="note" style="margin-top:6px">Dazu ${rest} technische Einstellung${rest === 1 ? "" : "en"} (Ausstieg, Feinheiten).</div>` : ""}`;
+}
+const actStrats = () => (D?.strategies || []).filter((s) => s.n);
+const calc = { sel: null, per: "all", stake: 5 };
+const cmp = { sel: null };
+function stratChips(id, sel, max) {
+  return `<div class="chips" id="${id}">${actStrats().map((s) => `<button class="cb ${sel.has(s.name) ? "on" : ""}" data-s="${esc(s.name)}">${esc(s.name)}</button>`).join("")}</div>`;
+}
+function bindChips(id, sel, max, cb) {
+  $(id)?.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { haptic(); const n = b.dataset.s;
+    if (sel.has(n)) { if (sel.size > 1) sel.delete(n); } else { if (max && sel.size >= max) sel.delete([...sel][0]); sel.add(n); } cb(); });
+}
+Object.assign(PAGE_T, { calc: "Einsatz-Rechner", compare: "Strategie-Vergleich", rugs: "Rug-Report", search: "Coin-Suche" });
+Object.assign(PAGES, {
+  calc() {
+    if (!D) return;
+    if (!calc.sel) calc.sel = new Set(actStrats().slice(0, 1).map((s) => s.name));
+    const scale = calc.stake / (D.paperEur || 5), lim = calc.per === "all" ? null : new Date(Date.now() - (Number(calc.per) - 1) * 86400000).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+    const dm = new Map(); let n = 0, rugs = 0;
+    for (const s of actStrats().filter((x) => calc.sel.has(x.name))) for (const d of s.days || []) { if (lim && d.d < lim) continue; const o = dm.get(d.d) || { eur: 0, n: 0 }; o.eur += d.eur * scale; o.n += d.n; dm.set(d.d, o); n += d.n; rugs += d.rugs || 0; }
+    const days = [...dm].sort((a, b) => a[0].localeCompare(b[0])), tot = days.reduce((a, [, o]) => a + o.eur, 0), nd = days.length, perDay = nd ? tot / nd : 0;
+    const green = days.filter(([, o]) => o.eur > 0).length, best = days.reduce((a, x) => !a || x[1].eur > a[1].eur ? x : a, null), worst = days.reduce((a, x) => !a || x[1].eur < a[1].eur ? x : a, null);
+    const dd = (k) => k ? `${k.slice(8)}.${k.slice(5, 7)}.` : "";
+    $("pBody").innerHTML = `
+      <div class="label" style="margin:2px 0 8px">Strategien (mehrere = gleichzeitig handeln)</div>${stratChips("cSel", calc.sel)}
+      ${segHtml("cPer", [["all", "Seit Start"], ["7", "7 Tage"], ["3", "3 Tage"]], calc.per)}
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="label">Einsatz pro Trade</div><div style="font-size:22px;font-weight:700">${calc.stake} €</div></div>
+        <input type="range" id="cStake" min="5" max="100" step="5" value="${calc.stake}" style="width:100%;margin:16px 0 8px;--p:${(calc.stake - 5) / 95 * 100}%">
+        <div class="mut" style="display:flex;justify-content:space-between;font-size:11.5px"><span>5 €</span><span>50 €</span><span>100 €</span></div></div>
+      <div class="card"><div class="label">Ergebnis in ${nd} Tag${nd === 1 ? "" : "en"} · ${n} Trades</div>
+        <div class="hero-num ${cls(tot)}">${eur(tot)}</div>
+        <div class="mut" style="font-size:13px;margin-top:6px">${green} von ${nd} Tagen im Plus${rugs ? ` · ${rugs} Rugs = ca. ${eur(-rugs * calc.stake * 0.95)}` : ""}</div>
+        ${nd ? barChart(days.map(([, o]) => o.eur), days.map(([k]) => dd(k)), days.map(([, o]) => o.n), Math.ceil(nd / 7)) : ""}</div>
+      <div class="kpis k3">${kpi("Ø pro Tag", eur(perDay), "", cls(perDay))}${kpi("Woche (7 Tage)", eur(perDay * 7), "hochgerechnet", cls(perDay))}${kpi("Monat (30 Tage)", eur(perDay * 30), "hochgerechnet", cls(perDay))}
+        ${kpi("Bester Tag", best ? eur(best[1].eur) : "–", dd(best?.[0]), "pos")}${kpi("Schlechtester Tag", worst ? eur(worst[1].eur) : "–", dd(worst?.[0]), worst && worst[1].eur < 0 ? "neg" : "")}${kpi("Kapital nötig", `${calc.stake * (D.live?.max_open || 3)} €+`, `für ${D.live?.max_open || 3} offene Trades`)}</div>
+      <div class="note">Hochrechnung = Durchschnitt der bisherigen Tage, keine Garantie. Papier-Ergebnisse; live kosten Gebühren und Slippage etwa 1,5–2,5 Prozentpunkte pro Trade, bei höherem Einsatz eher mehr. Kaufen mehrere Strategien denselben Coin, steckt dort entsprechend mehr Geld drin.</div>`;
+    bindChips("cSel", calc.sel, 0, PAGES.calc); bindSeg("cPer", calc.per, (v) => { calc.per = v; PAGES.calc(); });
+    $("cStake").oninput = (e) => { calc.stake = Number(e.target.value); clearTimeout(calc.t); calc.t = setTimeout(PAGES.calc, 60); };
+  },
+  async compare() {
+    if (!D) return;
+    if (!cmp.sel) cmp.sel = new Set(actStrats().slice(0, 2).map((s) => s.name));
+    const L = actStrats().filter((s) => cmp.sel.has(s.name));
+    const M = [
+      ["Gesamt", (s) => s.eur, eur], ["Trades", (s) => s.n, (v) => nf(v, 0)], ["Gewinner", (s) => s.n ? s.wins / s.n * 100 : 0, (v) => nf(v, 0) + " %"],
+      ["Ø pro Trade", (s) => s.n ? s.eur / s.n : 0, eur], ["Ohne Top 3", (s) => s.noTop3, eur], ["Rug-Quote", (s) => s.n ? s.rugs / s.n * 100 : 0, (v) => nf(v, 1) + " %", true],
+      ["Tage im Plus", (s) => { const d = s.days || []; return d.length ? d.filter((x) => x.eur > 0).length / d.length * 100 : 0; }, (v) => nf(v, 0) + " %"],
+      ["Bereitschaft", (s) => ready(s).score, (v) => nf(v, 0) + " / 100"],
+    ];
+    const cell = (s, m) => { const vals = L.map(m[1]), v = m[1](s), b = m[3] ? Math.min(...vals) : Math.max(...vals); return `<td class="${L.length > 1 && v === b ? "pos" : ""}" style="text-align:right;padding:9px 6px;font-weight:${v === b ? 700 : 500}">${m[2](v)}</td>`; };
+    $("pBody").innerHTML = `<div class="label" style="margin:2px 0 8px">Bis zu 3 Strategien wählen</div>${stratChips("mSel", cmp.sel)}
+      <div class="card"><div class="label" style="margin-bottom:10px">Verlauf seit Start · ${D.paperEur} € je Trade</div><div id="mEq"><div class="skel" style="height:200px"></div></div></div>
+      <div class="card" style="padding:6px 10px"><table style="width:100%;border-collapse:collapse;font-size:13.5px;font-feature-settings:'tnum' 1">
+        <tr><th></th>${L.map((s) => `<th style="text-align:right;padding:9px 6px">${esc(s.name)}</th>`).join("")}</tr>
+        ${M.map((m) => `<tr style="border-top:1px solid var(--line)"><td class="mut" style="padding:9px 6px">${m[0]}</td>${L.map((s) => cell(s, m)).join("")}</tr>`).join("")}
+        <tr style="border-top:1px solid var(--line)"><td class="mut" style="padding:9px 6px">Seit</td>${L.map((s) => `<td style="text-align:right;padding:9px 6px">${s.start_at ? dt(s.start_at).slice(0, 6) : "–"}</td>`).join("")}</tr></table></div>
+      <div class="note">Grün = jeweils bester Wert. Strategien mit unterschiedlichem Startdatum sind nur bedingt vergleichbar.</div>`;
+    bindChips("mSel", cmp.sel, 3, PAGES.compare);
+    try { if (!eqCache || Date.now() - eqAt > 60000) { eqCache = await call("/equity"); eqAt = Date.now(); }
+      const l = [...cmp.sel].map((n) => eqCache.find((x) => x.name === n)).filter(Boolean); if (pageKey === "compare" && $("mEq")) $("mEq").innerHTML = l.length ? equityChart(l, true) : `<div class="empty">Keine Daten.</div>`;
+    } catch (e) { if ($("mEq")) $("mEq").innerHTML = errBox(e.message); }
+  },
+  async rugs(days) {
+    days = days || PAGES.rugs.d || 7; PAGES.rugs.d = days;
+    try {
+      const r = await call("/rugs?days=" + days); if (pageKey !== "rugs") return;
+      const hrs = r.hours.map((h) => -h.n);
+      $("pBody").innerHTML = segHtml("rDays", [["1", "24 Std."], ["3", "3 Tage"], ["7", "7 Tage"], ["30", "30 Tage"]], String(days)) + `
+        <div class="card"><div class="label">Rugs · Papier ${r.eurPer} € je Trade</div><div class="hero-num neg">${eur(r.eur)}</div>
+          <div class="mut" style="font-size:13px;margin-top:6px">${r.coins.length} Coins · ${r.rugTrades} von ${r.trades} Trades (${r.trades ? nf(r.rugTrades / r.trades * 100, 1) : 0} %)</div></div>
+        ${r.coins.length ? `<div class="sect"><span>Uhrzeit der Rugs</span></div><div class="card">${barChart(hrs, r.hours.map((h) => h.h), r.hours.map((h) => h.n), 3)}</div>` : ""}
+        ${r.strategies.length ? `<div class="sect"><span>Strategien</span><span class="mut" style="font-weight:500">Rug-Quote</span></div>${rows(r.strategies.map((s) => `<div class="li"><div class="av">${esc(s.name)}</div><div class="main"><div class="ttl">${s.rugs} von ${s.n} Trades</div><div class="sub">${eur(s.eur)} durch Rugs</div></div><div class="end"><div class="a ${s.quote > 10 ? "neg" : s.quote > 5 ? "warn" : ""}">${nf(s.quote, 1)} %</div></div></div>`))}` : ""}
+        <div class="sect"><span>Coins</span><span class="mut" style="font-weight:500">Werte beim Kauf</span></div>
+        ${r.coins.length ? rows(r.coins.map((c) => `<div class="li tap" data-open="${c.ids[0]}"><div class="av">${esc(String(c.name || "?").slice(0, 2).toUpperCase())}</div><div class="main"><div class="ttl">${esc(c.name)} <span class="tag" style="background:rgba(240,68,58,.14);color:var(--neg)">Rug</span></div>
+          <div class="sub">${when(c.t)} · ${c.strategies.length} Strategie${c.strategies.length === 1 ? "" : "n"}</div>
+          <div class="pills">${c.strategies.map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
+          <div class="pills">${[c.mc && "MC " + usdK(c.mc), c.ratio != null && "Kaufdruck " + nf(c.ratio, 2), c.top10 != null && "Top 10 " + nf(c.top10, 1) + " %", c.sameBal != null && c.sameBal + " gleich groß", c.age != null && c.age + " min alt", c.chg5 != null && "5 min " + pct(c.chg5)].filter(Boolean).map((x) => `<span class="pill" style="background:transparent;border:1px solid var(--line2)">${x}</span>`).join("")}</div></div>
+          <div class="end"><div class="a neg">${eur(c.eur)}</div></div></div>`)) : `<div class="empty">Keine Rugs in diesem Zeitraum 🎉</div>`}
+        <div class="note">Rug = Trade mit −90 % oder schlechter. Antippen öffnet den Trade mit Kursverlauf.</div>`;
+      bindSeg("rDays", String(days), (v) => PAGES.rugs(Number(v))); bindOpen($("pBody"));
+    } catch (e) { if (pageKey === "rugs") $("pBody").innerHTML = errBox(e.message); }
+  },
+  search() {
+    const q0 = PAGES.search.q || "";
+    $("pBody").innerHTML = `<input class="inp" id="sQ" placeholder="Coin-Name oder Mint-Adresse" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(q0)}" style="margin-top:0">
+      <div id="sRes"><div class="empty">Tippe mindestens 2 Zeichen.</div></div>`;
+    const inp = $("sQ"); let t = null;
+    const run = async () => { const q = inp.value.trim(); PAGES.search.q = q;
+      if (q.length < 2) { $("sRes").innerHTML = `<div class="empty">Tippe mindestens 2 Zeichen.</div>`; return; }
+      $("sRes").innerHTML = `<div class="skel" style="height:120px"></div>`;
+      try { const r = await call("/search?q=" + encodeURIComponent(q)); if (pageKey !== "search" || inp.value.trim() !== q) return;
+        $("sRes").innerHTML = r.coins.length ? `<div class="label" style="margin:4px 0 8px">${r.coins.length} Coin${r.coins.length === 1 ? "" : "s"}</div>` + rows(r.coins.map((c) => `<div class="li tap" data-x="${esc(c.mint)}"><div class="av">${esc(String(c.name || "?").slice(0, 2).toUpperCase())}</div><div class="main"><div class="ttl">${esc(c.name)}${c.open ? ` <span class="tag">offen</span>` : ""}</div><div class="sub">${when(c.t)} · ${c.n} Trade${c.n === 1 ? "" : "s"} · ${esc(c.mint.slice(0, 4))}…${esc(c.mint.slice(-4))}</div>
+            <div class="sx" hidden>${c.trades.map((x) => `<div class="li tap" data-open="${x.id}" style="padding:8px 0"><div class="main"><div class="ttl" style="font-weight:500;font-size:14px">${esc(x.strategy)}${x.mode === "live" ? ` <span class="tag">live</span>` : ""}</div><div class="sub">${when(x.t)}</div></div><div class="end"><div class="a ${x.pct == null ? "" : cls(x.pct)}">${x.open ? "offen" : pct(x.pct)}</div></div></div>`).join("")}</div></div>
+            <div class="end"><div class="a ${cls(c.eur)}">${eur(c.eur)}</div><div class="b mut">Papier</div></div></div>`)) : `<div class="empty">Nichts gefunden.</div>`;
+        $("sRes").querySelectorAll("[data-x]").forEach((el) => el.onclick = (e) => { if (e.target.closest("[data-open]")) return; haptic(); const x = el.querySelector(".sx"); x.hidden = !x.hidden; });
+        bindOpen($("sRes"));
+      } catch (e) { $("sRes").innerHTML = errBox(e.message); } };
+    inp.oninput = () => { clearTimeout(t); t = setTimeout(run, 350); };
+    if (q0.length >= 2) run(); else setTimeout(() => inp.focus(), 300);
+  },
+});
 
 // ---------- Face ID / Fingerabdruck (Passkeys) ----------
 const b64uToBuf = (s) => Uint8Array.from(atob(String(s).replace(/-/g, "+").replace(/_/g, "/") + "===".slice((String(s).length + 3) % 4)), (c) => c.charCodeAt(0)).buffer;
@@ -1538,6 +1669,7 @@ function openReady(name) {
     <div class="list">${R.crit.map((c) => `<div class="li"><div class="ck ${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "✕"}</div><div class="main"><div class="ttl" style="font-weight:500">${c.k}</div><div class="sub">${c.d}</div></div><div class="end"><div class="a">${c.v}</div><div class="b mut">${Math.round(c.p * c.w)}/${c.w}</div></div></div>`).join("")}</div>
     ${cal ? `<div class="sect"><span>Jeder Tag seit Start</span><span class="mut" style="font-weight:500">grün = Plus · rot = Minus</span></div><div class="card">${cal}</div>` : ""}
     ${rd ? `<div class="sect"><span>Rug-Radar</span></div><div class="card" style="font-size:14px;line-height:1.5"><b>${rd.skipped}</b> Coins hat Z gekauft, ${esc(name)} nicht. Bei Z ergaben die <b class="${cls(rd.eur)}">${eur(rd.eur)}</b> mit ${rd.rugs} Rugs.<br><span class="${rd.eur < 0 ? "pos" : "neg"}" style="font-weight:600">${rd.eur < 0 ? `${eurP(-rd.eur)} gespart` : `${eurP(rd.eur)} verpasst`}</span></div>` : ""}
+    ${rulesHtml(s)}
     <div class="note">Bereitschaft ist eine Einschätzung aus Papier-Trades. Live kommen Gebühren und Slippage dazu (etwa 1,5–2,5 Prozentpunkte pro Trade).</div>
     <button class="btn" id="rdClose">Schließen</button>`);
   setTimeout(() => $("sheetBody").querySelectorAll("[data-off]").forEach((c) => c.setAttribute("stroke-dashoffset", c.dataset.off)), 120);
