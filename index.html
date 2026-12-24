@@ -964,6 +964,7 @@ async function refreshDetail(animate) {
         ${open ? "" : `<div class="kv"><span>Verkauft</span><span>${dt(s.closed_at)}</span></div><div class="kv"><span>Grund</span><span>${esc(EXIT[s.exit] || s.exit || "–")}</span></div>`}
         <div class="kv"><span>Market Cap</span><span>${open ? `Kauf ${usd(s.mcIn)}` : `<b style="font-weight:600">${mcPair(s.mcIn, s.mcOut, s.mcOutApprox)}</b>`}</span></div>
         ${(s.sells || []).filter((x) => x.mc).map((x) => `<div class="kv"><span>Teilverkauf ${Math.round(x.frac * 100)} %</span><span>bei ${pct(x.pct, 0)} · MC ${usd(x.mc)}</span></div>`).join("")}
+        ${s.radar && s.radar.q != null ? `<div class="kv"><span>Rug-Radar</span><span class="${s.radar.q < 0.45 ? cls(1) : s.radar.q >= 0.6 ? cls(-1) : ""}">${Math.round(s.radar.q * 100)} % Crash-Quote · ${nf(s.radar.known, 0)} von ${nf(s.radar.nb, 0)} Käufern bekannt</span></div>` : ""}
         <div class="kv"><span>Dauer</span><span>${dur(s.opened_at, s.closed_at)}</span></div>
         <div class="kv"><span>Höchststand</span><span class="${cls(s.peakPct)}">${pct(s.peakPct)}</span></div>
         <div class="kv"><span>Plan</span><span>${esc(plan)}</span></div>
@@ -1334,6 +1335,7 @@ const FL = {
   min_b5: ["Käufe in 5 min mindestens", (v) => nf(v, 0)], max_drop_m5: ["Kurs in 5 min höchstens gefallen", (v) => v + " %"], max_rise_m5: ["Kurs in 5 min höchstens gestiegen", (v) => v + " %"],
   same_bal_min: ["Gleich große Holder mindestens", (v) => nf(v, 0)], same_bal_max: ["Gleich große Holder höchstens", (v) => nf(v, 0)],
   mc_per_holder_max: ["Market Cap je Holder höchstens", usdK], cluster_max: ["Verbundene Wallets höchstens", (v) => nf(v, 0)], clustered_max: ["Anteil verbundener Wallets höchstens", (v) => v + " %"],
+  radar_max: ["Rug-Radar: Crash-Quote der Käufer unter", (v) => Math.round(v * 100) + " %"], radar_min_known: ["Rug-Radar: bekannte Käufer mindestens", (v) => nf(v, 0)],
   bots_trades_max: ["Bot-Trades in 5 min höchstens", (v) => nf(v, 0)], wash_imb_min: ["Wash-Trading-Sperre", (v) => "ab Unwucht " + nf(v, 2)],
   name_once: ["Jeden Namen nur einmal kaufen", () => "an"], fx_veto: ["Sperre für bekannte Dump-Wallets", () => "an"], loose: ["Lockere Vorprüfung", () => "an"],
   mom_buyers_min: ["Neue Käufer mindestens", (v) => nf(v, 0)], bo_watch_min: ["Beobachten vor Ausbruch", (v) => v + " min"],
