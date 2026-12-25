@@ -1335,7 +1335,7 @@ const FL = {
   min_b5: ["Käufe in 5 min mindestens", (v) => nf(v, 0)], max_drop_m5: ["Kurs in 5 min höchstens gefallen", (v) => v + " %"], max_rise_m5: ["Kurs in 5 min höchstens gestiegen", (v) => v + " %"],
   same_bal_min: ["Gleich große Holder mindestens", (v) => nf(v, 0)], same_bal_max: ["Gleich große Holder höchstens", (v) => nf(v, 0)],
   mc_per_holder_max: ["Market Cap je Holder höchstens", usdK], cluster_max: ["Verbundene Wallets höchstens", (v) => nf(v, 0)], clustered_max: ["Anteil verbundener Wallets höchstens", (v) => v + " %"],
-  radar_max: ["Rug-Radar: Crash-Quote der Käufer unter", (v) => Math.round(v * 100) + " %"], radar_min_known: ["Rug-Radar: bekannte Käufer mindestens", (v) => nf(v, 0)],
+  radar_max: ["Rug-Radar: Crash-Quote der Käufer unter", (v) => Math.round(v * 100) + " %"], radar_min_known: ["Rug-Radar: bekannte Käufer mindestens", (v) => nf(v, 0)], radar_max_age_min: ["Rug-Radar nur bei Coins jünger als", (v) => nf(v, 0) + " min"],
   bots_trades_max: ["Bot-Trades in 5 min höchstens", (v) => nf(v, 0)], wash_imb_min: ["Wash-Trading-Sperre", (v) => "ab Unwucht " + nf(v, 2)],
   name_once: ["Jeden Namen nur einmal kaufen", () => "an"], fx_veto: ["Sperre für bekannte Dump-Wallets", () => "an"], loose: ["Lockere Vorprüfung", () => "an"],
   mom_buyers_min: ["Neue Käufer mindestens", (v) => nf(v, 0)], bo_watch_min: ["Beobachten vor Ausbruch", (v) => v + " min"],
